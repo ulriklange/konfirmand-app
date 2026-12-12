@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>Konfirmand-praktik</title>
+<meta name="claude:search" content="Prototype af en app til kommende konfirmander. Man opretter en profil, angiver konfirmationsdag og præst, ser gudstjenester i Midtdjurs, tilføjer dem til kalenderen, tager billede af salmer, sender SMS til præsten og følger sin deltagelse. Ligner en enkel kirke-checklist-app med nedtælling.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2a37;--mute:#6b7280;--acc:#2f5d62;--accink:#fff;--line:#e3dfd6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181c;--card:#1e242a;--ink:#eceff3;--mute:#9aa4b0;--acc:#7fb8bd;--accink:#10181a;--line:#2d353d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14181c;--card:#1e242a;--ink:#eceff3;--mute:#9aa4b0;--acc:#7fb8bd;--accink:#10181a;--line:#2d353d;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--pbg,var(--bg));color:var(--pink,var(--ink));font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 14px 90px}
+main{max-width:560px;margin:0 auto}
+h1{font-size:22px;margin:18px 0 4px}h2{font-size:17px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.mute{color:var(--mute);font-size:14px}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:rgba(127,127,127,.12);color:var(--ink);font:inherit}
+button,.btn{display:inline-block;padding:11px 14px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:var(--accink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;margin:6px 6px 0 0}
+button.ghost,.btn.ghost{background:transparent;color:var(--acc)}
+.big{font-size:44px;font-weight:700;color:var(--acc);line-height:1}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;margin:0 3px;background:transparent;color:var(--mute);border:0}
+nav button.on{color:var(--acc);background:var(--bg)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+img.pv{max-width:100%;border-radius:10px;margin-top:8px}
+.hide{display:none}
+.card{color:var(--ink)}body .mute{color:var(--pmute,var(--mute))}.card .mute{color:var(--mute)}
+.sw{width:34px;height:34px;padding:0;border-radius:50%;border:2px solid var(--line);margin:4px 6px 0 0}
+input[type=color]{width:56px;height:38px;padding:2px}
+input[type=date]{width:auto;min-width:11em;max-width:100%;height:44px;display:block;text-align:left;-webkit-appearance:none;appearance:none}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav>
+<button data-t="hjem" class="on">Hjem</button>
+<button data-t="guds">Gudstjenester</button>
+<button data-t="status">Status</button>
+</nav>
+<script>
+// Eksempeldata fra midtdjurskirkerne.dk (prototype – senere hentes de via en scraper/feed)
+var PRIESTS={"Emilie Louise Nielsen":"40200818","Susanne Munk Hjørlund":"22974852","Tina Skov Løbner":"86394043","Torben Jensen":"28142806"};
+var S=[
+{id:1,d:"2026-12-13",t:"10:00",title:"Gudstjeneste",church:"Marie Magdalene Kirke",p:"Tina Skov Løbner"},
+{id:2,d:"2026-12-13",t:"10:30",title:"Gudstjeneste",church:"Skarresø Kirke",p:"Emilie Louise Nielsen"},
+{id:3,d:"2026-12-13",t:"10:30",title:"Gudstjeneste og syng julen ind",church:"Tøstrup Kirke",p:"Susanne Munk Hjørlund"},
+{id:4,d:"2026-12-15",t:"09:30",title:"Snart-jul-gudstjeneste for Pindstrup børnehus og dagplejere",church:"Pindstrup Kirke",p:"Torben Jensen"},
+{id:5,d:"2026-12-16",t:"09:00",title:"Snart-jul-gudstjeneste for Realskolens indskoling",church:"Marie Magdalene Kirke",p:"Torben Jensen"},
+{id:6,d:"2026-12-17",t:"10:30",title:"Julegudstjeneste for Pindstrupskolen",church:"Pindstrup Kirke",p:"Mariann Kristiansen"}
+];
+var st={user:null,att:{}},tab="hjem",showSet=false,ed=null,dl=null,allMode=false,sel=null,photo=null,photoFile=null,onlyToday=false,msg="";
+try{var r=localStorage.getItem("kp");if(r)st=JSON.parse(r)}catch(e){}
+if(st.svc)S=st.svc;
+function save(){try{localStorage.setItem("kp",JSON.stringify(st))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fmt(s){return new Date(s+"T12:00:00").toLocaleDateString("da-DK",{weekday:"long",day:"numeric",month:"long"})}
+function phoneOf(s){return s.tel||PRIESTS[s.p]||(st.user&&st.user.priest===s.p?st.user.tel:"")||(st.user&&st.user.tel)||""}
+function gcal(s){var a=s.d.replace(/-/g,"")+"T"+s.t.replace(":","")+"00";var h=parseInt(s.t)+1;var b=s.d.replace(/-/g,"")+"T"+String(h).padStart(2,"0")+s.t.slice(3)+"00";
+return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(s.title+" – "+s.church)+"&dates="+a+"/"+b+"&ctz=Europe/Copenhagen&details="+encodeURIComponent("Præst: "+s.p)+"&location="+encodeURIComponent(s.church)}
+function smsHref(s,n){var ios=/iPhone|iPad/.test(navigator.userAgent);var body="Hej "+s.p+", jeg var til gudstjeneste i "+s.church+" "+fmt(s.d)+" med "+n+" voksne. Mvh "+(st.user?st.user.name:"");
+return "sms:"+phoneOf(s)+(ios?"&":"?")+"body="+encodeURIComponent(body)}
+
+function render(){
+var h="";
+if(!st.user){h=signup()}else if(tab==="hjem"){h=home()}else if(tab==="guds"){h=guds()}else{h=status2()}
+document.getElementById("app").innerHTML=h;applyBg();applyCard();
+document.querySelector("nav").style.display=st.user?"flex":"none";
+document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t===tab)});
+}
+function signup(){return '<h1>Velkommen</h1><p class="mute">Opret dig, så holder appen styr på din konfirmandpraktik. Data gemmes kun på din telefon.</p><div class="card">'+
+'<label>Dit navn</label><input id="n"><label>Konfirmationsdag</label><input id="kd" type="date"><label>Kirke</label><input id="kk" placeholder="f.eks. Nimtofte Kirke"><label>Din præst</label><input id="pn" list="pl" placeholder="Navn"><datalist id="pl">'+Object.keys(PRIESTS).map(function(k){return '<option value="'+esc(k)+'">'}).join("")+'</datalist><label>Præstens mobilnr.</label><input id="pt" type="tel" inputmode="tel"><label>Region/kommune</label><select id="rg"><option>Midtdjurs (Syddjurs Kommune)</option></select><p class="mute">Flere områder kræver, at appen får adgang til flere kirkers kalendere.</p><label>Krydser der kræves før konfirmation (Syddjurs: 15)</label><input id="gl" type="number" min="1" step="0.5" value="15"><button onclick="doSignup()">Opret bruger</button><p id="er" class="mute"></p></div>'+backupcard(true)}
+function doSignup(){var v=function(i){return document.getElementById(i).value.trim()};
+if(!v("n")||!v("kd")){document.getElementById("er").textContent="Skriv navn og konfirmationsdag.";return}
+st.user={name:v("n"),date:v("kd"),church:v("kk"),priest:v("pn"),tel:v("pt"),region:v("rg"),goal:parseFloat(v("gl"))||15};save();render()}
+function home(){var u=st.user,days=Math.ceil((new Date(u.date+"T12:00:00")-new Date())/864e5);
+var cd=days>0?'<div class="big">'+days+'</div><div class="mute">dage til din konfirmation</div>':(days===0?'<div class="big">I dag!</div>':'<div class="mute">Konfirmationen er afholdt.</div>');
+var tel=u.tel?'<a class="btn ghost" href="tel:'+esc(u.tel)+'">Ring til præst</a>':"";
+return '<div class="row" style="align-items:center"><h1>Hej '+esc(u.name)+'</h1><button class="ghost" style="margin:0;padding:8px 11px" onclick="showSet=!showSet;render()" aria-label="Farver og udseende">🎨</button></div><div class="card">'+cd+'<p style="margin:10px 0 0">'+esc(fmt(u.date))+(u.church?' i <b>'+esc(u.church)+'</b>':"")+'</p></div>'+
+'<div class="card"><h2>Din præst</h2><p style="margin:0">'+esc(u.priest||"Ikke angivet")+(u.tel?' · '+esc(u.tel):"")+'</p>'+tel+'</div>'+
+progCard()+
+(showSet?bgcard():"")+backupcard(false)+'<button class="ghost" onclick="if(confirm_()){st={user:null,att:{},bg:st.bg,card:st.card,btn:st.btn,svc:S};save();render()}">Log ud (beholder farver)</button>'}
+function confirm_(){return true}
+var BGS=["#f6f4ef","#e8f1ee","#e9eef8","#fbeaea","#fff4d6","#22303a"];
+function applyBg(){var r=document.documentElement.style,b=st.bg;if(!b){r.removeProperty("--pbg");r.removeProperty("--pink");r.removeProperty("--pmute");return}
+r.setProperty("--pbg",b);var c=parseInt(b.slice(1),16),L=0.299*(c>>16)+0.587*((c>>8)&255)+0.114*(c&255);
+if(L<140){r.setProperty("--pink","#ffffff");r.setProperty("--pmute","#d0d5db")}else{r.setProperty("--pink","#1f2a37");r.setProperty("--pmute","#4b5563")}}
+function setBg(c){st.bg=c;save();applyBg();applyCard()}
+var CARDS=["#ffffff","#eef6f3","#eaf0fb","#fdeeee","#fff8e1","#2b3a44"],BTNS=["#2f5d62","#2f5fa8","#a8402f","#7a4fa0","#b07a14","#444b52"];
+function lum(c){var n=parseInt(c.slice(1),16);return 0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255)}
+function applyCard(){var r=document.documentElement.style;
+if(st.card){var d=lum(st.card)<140;r.setProperty("--card",st.card);r.setProperty("--ink",d?"#ffffff":"#1f2a37");r.setProperty("--mute",d?"#c3cad2":"#4b5563");r.setProperty("--line",d?"#ffffff33":"#00000022");
+if(!st.bg){var dk=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;r.setProperty("--pink",dk?"#eceff3":"#1f2a37");r.setProperty("--pmute",dk?"#9aa4b0":"#6b7280")}}
+else{["--card","--ink","--mute","--line"].forEach(function(k){r.removeProperty(k)})}
+if(st.btn){r.setProperty("--acc",st.btn);r.setProperty("--accink",lum(st.btn)<140?"#ffffff":"#10181a")}else{r.removeProperty("--acc");r.removeProperty("--accink")}}
+function setC(k,c){st[k]=c;save();applyBg();applyCard()}
+var CH=["Ebdrup Kirke","Koed Kirke","Kolind Kirke","Marie Magdalene Kirke","Nimtofte Kirke","Nødager Kirke","Pindstrup Kirke","Skarresø Kirke","Tøstrup Kirke"];
+function combo(l,i,v,L){var kn=!v||L.indexOf(v)>=0;return '<label>'+l+'</label><select id="'+i+'s" data-t="'+i+'" onchange="tg(this)"><option value="">Vælg…</option>'+L.map(function(x){return '<option'+(x===v?" selected":"")+'>'+esc(x)+'</option>'}).join("")+'<option value="__x"'+(kn?"":" selected")+'>Andet (skriv selv)</option></select><input id="'+i+'" value="'+(kn?"":esc(v))+'" placeholder="Skriv her" style="margin-top:6px;display:'+(kn?"none":"block")+'">'}
+function fp(x){return String(Math.round(x*10)/10).replace(".",",")}
+function pts(){var td=iso(new Date()),p=0;S.forEach(function(s){if(s.d>td||st.att[s.id]==null)return;p+=1+st.att[s.id]/2});return p}
+function setGoal(v){var n=parseFloat(String(v).replace(",","."));if(n>0){st.user.goal=n;save();render()}}
+function progCard(){var g=st.user.goal||15,p=pts(),pc=Math.min(100,Math.round(p/g*100));return '<div class="card"><h2>Krydser</h2><div><span class="big">'+fp(p)+'</span> <span class="mute">af '+fp(g)+'</span></div><div style="height:10px;border-radius:99px;background:rgba(127,127,127,.2);margin:10px 0;overflow:hidden"><div style="height:100%;width:'+pc+'%;background:var(--acc)"></div></div><p class="mute" style="margin:0">'+(p>=g?"Målet er nået! 🎉":"Mangler "+fp(g-p)+" krydser")+'</p><p class="mute" style="margin:6px 0 0">1 kryds pr. gudstjeneste + ½ pr. voksen.</p><label>Krav i din kommune (antal krydser)</label><input type="number" min="1" step="0.5" value="'+g+'" onchange="setGoal(this.value)"></div>'}
+function tg(s){document.getElementById(s.dataset.t).style.display=s.value==="__x"?"block":"none"}
+function getc(i){var s=document.getElementById(i+"s").value;return s==="__x"?document.getElementById(i).value.trim():s}
+function fPhoto(i){var f=i.files&&i.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ed.photo=c.toDataURL("image/jpeg",0.7);document.getElementById("fpv").innerHTML='<img class="pv" src="'+ed.photo+'" alt="Salmer">'};im.src=r.result};r.readAsDataURL(f)}
+function sv(){S.sort(function(a,b){return a.d+a.t<b.d+b.t?-1:1});st.svc=S;save()}
+function newSvc(){ed={id:0,d:iso(new Date()),t:"10:00",title:"Gudstjeneste",church:st.user.church||"",p:st.user.priest||"",tel:"",n:1};sel=null;tab="status";render();window.scrollTo(0,0)}
+function editSvc(id){ed=JSON.parse(JSON.stringify(S.filter(function(s){return s.id===id})[0]));ed.n=st.att[id]!=null?st.att[id]:"";dl=null;sel=null;tab="status";render();window.scrollTo(0,0)}
+function form(){var f=function(l,i,v,t,x){return '<label>'+l+'</label><input id="'+i+'" type="'+(t||"text")+'" value="'+esc(v)+'"'+(x||"")+'>'};
+return '<div class="card" style="border-color:var(--acc)"><h2>'+(ed.id?"Rediger gudstjeneste":"Ny gudstjeneste")+'</h2>'+f("Dato","f_d",ed.d,"date")+f("Titel","f_ti",ed.title)+combo("Kirke","f_c",ed.church,CH)+combo("Præst","f_p",ed.p,Object.keys(PRIESTS))+'<label>Antal voksne</label><select id="f_n"><option value="">Ikke registreret</option>'+[0,1,2].map(function(i){return '<option'+(String(ed.n)===String(i)?" selected":"")+'>'+i+'</option>'}).join("")+'</select><label>Billede af salmer</label><input id="f_ph" type="file" accept="image/*" onchange="fPhoto(this)"><div id="fpv">'+(ed.photo?'<img class="pv" src="'+ed.photo+'" alt="Salmer">':"")+'</div><div><button onclick="saveSvc()">Gem</button><button class="ghost" onclick="ed=null;render()">Annuller</button></div><p class="mute" id="fe"></p></div>'}
+function saveSvc(){var v=function(i){return document.getElementById(i).value.trim()};
+if(!v("f_d")||!getc("f_c")){document.getElementById("fe").textContent="Skriv dato og kirke.";return}
+var o={id:ed.id,d:v("f_d"),t:ed.t||"10:00",title:v("f_ti")||"Gudstjeneste",church:getc("f_c"),p:getc("f_p"),tel:ed.tel||"",photo:ed.photo||""};
+if(o.id){S=S.map(function(s){return s.id===o.id?o:s})}else{o.id=S.reduce(function(m,s){return Math.max(m,s.id)},0)+1;S.push(o)}
+var n=v("f_n");if(n==="")delete st.att[o.id];else st.att[o.id]=parseInt(n);ed=null;sv();render()}
+function delSvc(id){S=S.filter(function(s){return s.id!==id});delete st.att[id];if(sel===id)sel=null;dl=null;sv();render()}
+function svcCard(s,reg){var b=dl===s.id?'<span class="mute">Slet denne? </span><button onclick="delSvc('+s.id+')">Ja, slet</button><button class="ghost" onclick="dl=null;render()">Fortryd</button>':(reg?'':'<button onclick="tab=\'guds\';pick('+s.id+')">Registrér</button>')+'<button class="ghost" onclick="editSvc('+s.id+')">Rediger</button><button class="ghost" onclick="dl='+s.id+';render()">Slet</button>';
+return '<div class="card"><b>'+esc(s.church)+'</b><div class="mute">'+esc(fmt(s.d))+' · '+esc(s.p)+'</div>'+(reg?'<div>'+st.att[s.id]+' voksne · '+fp(1+st.att[s.id]/2)+' kryds</div>':'')+(s.photo?'<img class="pv" src="'+s.photo+'" alt="Salmer" style="max-height:140px">':'')+'<div>'+b+'</div></div>'}
+function status2(){var h='<h1>Status</h1>',cnt=0,adults=0,rest=[];
+h+=ed?form():'<button onclick="newSvc()">+ Registrér gudstjeneste</button><p class="mute" style="margin:6px 0 0">Glemt at bruge appen? Tilføj en gudstjeneste bagud her.</p>';
+var reg='',td=iso(new Date());S.forEach(function(s){if(s.d>td)return;if(st.att[s.id]==null){rest.push(s);return}cnt++;adults+=st.att[s.id];reg+=svcCard(s,true)});
+h+='<div class="card"><div class="big">'+cnt+'</div><div class="mute">gudstjenester besøgt · '+fp(pts())+' af '+fp(st.user.goal||15)+' krydser</div></div>';
+h+=cnt?reg+'<p class="mute">Voksne i alt: '+adults+'</p>':'<div class="card mute">Du har ikke registreret nogen endnu.</div>';
+if(rest.length){h+='<h2 style="margin-top:18px">Ikke registreret</h2>';rest.forEach(function(s){h+=svcCard(s,false)})}
+return h}
+function sw(k,L){return L.map(function(c){return '<button class="sw" style="background:'+c+'" onclick="setC(\''+k+'\',\''+c+'\')" aria-label="'+c+'"></button>'}).join("")+'<input type="color" value="'+(st[k]||L[0])+'" oninput="setC(\''+k+'\',this.value)">'}
+function resetBg(){delete st.bg;delete st.card;delete st.btn;save();render()}
+var TA='style="width:100%;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:10px;background:rgba(127,127,127,.12);color:var(--ink);font:inherit"';
+function backupcard(onlyRestore){return '<div class="card"><h2>'+(onlyRestore?'Har du en sikkerhedskode?':'Sikkerhedskopi')+'</h2><p class="mute" style="margin:0">'+(onlyRestore?'Indsæt koden her for at få din profil og dine farver tilbage.':'Gem koden et sikkert sted (f.eks. i Noter), hvis du skifter telefon eller rydder browseren.')+'</p><textarea id="bk" rows="3" '+TA+'></textarea>'+(onlyRestore?'':'<button onclick="mkBackup()">Lav kode</button>')+'<button class="ghost" onclick="restore()">Gendan fra kode</button><p class="mute" id="bkm"></p></div>'}
+function mkBackup(){var c=btoa(unescape(encodeURIComponent(JSON.stringify(st,function(k,v){return k==="photo"?undefined:v})))),t=document.getElementById("bk"),m=document.getElementById("bkm");t.value=c;t.select();m.textContent="Koden er lavet. Kopiér den og gem den.";try{navigator.clipboard.writeText(c).then(function(){m.textContent="Koden er kopieret. Gem den et sikkert sted."},function(){})}catch(e){}}
+function restore(){var m=document.getElementById("bkm");try{var o=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("bk").value.trim()))));if(!o||!o.user)throw 0;st=o;if(st.svc)S=st.svc;save();render()}catch(e){m.textContent="Koden kunne ikke læses. Tjek, at hele koden er indsat."}}
+function bgcard(){return '<div class="card"><h2>Baggrundsfarve</h2>'+BGS.map(function(c){return '<button class="sw" style="background:'+c+'" onclick="setBg(\''+c+'\')" aria-label="'+c+'"></button>'}).join("")+'<div><label>Egen farve</label><input type="color" value="'+(st.bg||"#f6f4ef")+'" oninput="setBg(this.value)"></div><label>Farve i boksene</label>'+sw('card',CARDS)+'<label>Farve på knapper</label>'+sw('btn',BTNS)+'<div><button class="ghost" onclick="resetBg()">Nulstil alle farver</button></div></div>'}
+function guds(){var today=iso(new Date());var list=S.filter(function(s){return onlyToday?s.d===today:(allMode||s.d>=today)});
+var h='<h1>Gudstjenester</h1><p class="mute">'+esc(st.user.region)+' · eksempeldata</p><div><button class="'+(onlyToday||allMode?"ghost":"")+'" onclick="onlyToday=false;allMode=false;render()">Kommende</button><button class="'+(onlyToday?"":"ghost")+'" onclick="onlyToday=true;allMode=false;render()">I dag</button><button class="'+(allMode?"":"ghost")+'" onclick="allMode=true;onlyToday=false;render()">Alle</button></div>';
+if(sel){h+=panel(S.filter(function(s){return s.id===sel})[0])}
+if(!list.length)h+='<div class="card mute">Ingen gudstjenester at vise.</div>';
+list.forEach(function(s){var done=st.att[s.id]!=null;
+h+='<div class="card"><div class="row"><div><b>'+esc(s.title)+'</b><div class="mute">'+esc(fmt(s.d))+' kl. '+esc(s.t)+'<br>'+esc(s.church)+' v/ '+esc(s.p)+'</div></div>'+(done?'<span class="tag">Deltaget</span>':"")+'</div>'+
+'<a class="btn ghost" target="_blank" rel="noopener" href="'+gcal(s)+'">Tilføj til kalender</a><button onclick="pick('+s.id+')">Vælg</button></div>'});
+return h}
+function pick(id){sel=id;photo=null;photoFile=null;msg="";render();window.scrollTo(0,0)}
+function panel(s){var n=st.att[s.id]!=null?st.att[s.id]:1;
+return '<div class="card" style="border-color:var(--acc)"><h2>'+esc(s.church)+' · '+esc(s.t)+'</h2><p class="mute" style="margin:0">Præst: '+esc(s.p)+(phoneOf(s)?' · '+esc(phoneOf(s)):' · intet nummer gemt')+'</p>'+
+'<label>Antal voksne</label><select id="ad">'+[0,1,2].map(function(i){return '<option'+(i===n?" selected":"")+'>'+i+'</option>'}).join("")+'</select>'+
+'<label>Billede af salmer</label><input id="ph" type="file" accept="image/*" capture="environment" onchange="gotPhoto(this)">'+
+(photo?'<img class="pv" src="'+photo+'" alt="Billede af salmer">':"")+
+'<div><button onclick="saveAtt('+s.id+')">Gem deltagelse</button><a class="btn ghost" id="sms" href="#" onclick="return doSms('+s.id+')">Send SMS til præst</a>'+(photoFile?'<button class="ghost" onclick="sharePhoto()">Del billede</button>':"")+'<button class="ghost" onclick="sel=null;render()">Luk</button></div>'+
+'<p class="mute">SMS kan ikke vedhæfte billedet automatisk. Brug &quot;Del billede&quot;, eller vedhæft det selv i SMS’en.</p><p class="mute" id="m">'+esc(msg)+'</p></div>'}
+function gotPhoto(i){var f=i.files&&i.files[0];if(!f)return;photoFile=f;var r=new FileReader();r.onload=function(){photo=r.result;var a=document.getElementById("ad").value;render();document.getElementById("ad").value=a};r.readAsDataURL(f)}
+function saveAtt(id){st.att[id]=parseInt(document.getElementById("ad").value);save();msg="Deltagelse gemt.";render()}
+function doSms(id){var s=S.filter(function(x){return x.id===id})[0],n=document.getElementById("ad").value;location.href=smsHref(s,n);return false}
+function sharePhoto(){try{if(navigator.canShare&&navigator.canShare({files:[photoFile]})){navigator.share({files:[photoFile],title:"Salmer"}).catch(function(){})}else{document.getElementById("m").textContent="Din browser kan ikke dele billeder her. Vedhæft det i stedet manuelt."}}catch(e){document.getElementById("m").textContent="Deling virkede ikke her."}}
+function status(){var ids=Object.keys(st.att),adults=0;
+var h='<h1>Status</h1><div class="card"><div class="big">'+ids.length+'</div><div class="mute">gudstjenester besøgt</div></div>';
+if(!ids.length)return h+'<div class="card mute">Du har ikke registreret nogen endnu.</div>';
+ids.forEach(function(id){var s=S.filter(function(x){return x.id==id})[0];if(!s)return;adults+=st.att[id];
+h+='<div class="card"><b>'+esc(s.church)+'</b><div class="mute">'+esc(fmt(s.d))+' · '+esc(s.p)+'</div><div>'+st.att[id]+' voksne</div><button class="ghost" onclick="tab=\'guds\';pick('+id+')">Ret antal voksne</button></div>'});
+return h+'<p class="mute">Voksne i alt: '+adults+'</p>'}
+document.querySelector("nav").addEventListener("click",function(e){var t=e.target.dataset&&e.target.dataset.t;if(t){tab=t;render()}});
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+render();
+</script>
+</body>
+</html>
