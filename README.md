@@ -1,2 +1,0 @@
-# konfirmand-app
-Konfirmand app
