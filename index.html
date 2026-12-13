@@ -61,7 +61,7 @@ function fmt(s){return new Date(s+"T12:00:00").toLocaleDateString("da-DK",{weekd
 function phoneOf(s){return s.tel||PRIESTS[s.p]||(st.user&&st.user.priest===s.p?st.user.tel:"")||(st.user&&st.user.tel)||""}
 function gcal(s){var a=s.d.replace(/-/g,"")+"T"+s.t.replace(":","")+"00";var h=parseInt(s.t)+1;var b=s.d.replace(/-/g,"")+"T"+String(h).padStart(2,"0")+s.t.slice(3)+"00";
 return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(s.title+" – "+s.church)+"&dates="+a+"/"+b+"&ctz=Europe/Copenhagen&details="+encodeURIComponent("Præst: "+s.p)+"&location="+encodeURIComponent(s.church)}
-function smsHref(s,n){var ios=/iPhone|iPad/.test(navigator.userAgent);var body="Hej "+s.p+", jeg var til gudstjeneste i "+s.church+" "+fmt(s.d)+" med "+n+" voksne. Mvh "+(st.user?st.user.name:"");
+function smsHref(s,n){var ios=/iPhone|iPad/.test(navigator.userAgent);var body="Hej"+(s.p?" "+s.p:"")+", jeg deltog i gudstjenesten i "+s.church+" "+fmt(s.d)+" med "+n+" voksne. Billede af salmerne kommer her. Mvh "+(st.user?st.user.name:"");
 return "sms:"+phoneOf(s)+(ios?"&":"?")+"body="+encodeURIComponent(body)}
 
 function render(){
@@ -121,6 +121,11 @@ function lk(l,i){return '<div class="row" style="align-items:center"><a class="b
 function linksCard(){var u=st.links||[];return '<div class="card"><h2>Se gudstjenester i dit område</h2><p class="mute" style="margin:0">Åbner kirkens egen side.</p>'+LINKS.map(function(l){return lk(l,-1)}).join("")+u.map(function(l,i){return lk(l,i)}).join("")+'<details style="margin-top:16px"><summary class="mute">Tilføj eget link</summary><label>Navn</label><input id="ln"><label>Link</label><input id="lu" type="url" placeholder="https://…"><button onclick="addLink()">Tilføj</button></details></div>'}
 function addLink(){var n=document.getElementById("ln").value.trim(),u=document.getElementById("lu").value.trim();if(!n||!/^https?:\/\//.test(u))return;(st.links=st.links||[]).push([n,u]);save();render()}
 function delLink(i){st.links.splice(i,1);save();render()}
+var smsId=null,sm="";
+function smsBtns(s){return '<button onclick="smsReg('+s.id+')">Send SMS</button>'+(s.photo?'<button class="ghost" onclick="sharePic('+s.id+')">Del billede</button>':'')}
+function smsReg(id){var s=S.filter(function(x){return x.id===id})[0];if(!s)return;st.sms=st.sms||{};st.sms[id]=1;save();sm="";location.href=smsHref(s,st.att[id]||0);setTimeout(render,400)}
+async function sharePic(id){var s=S.filter(function(x){return x.id===id})[0];if(!s||!s.photo)return;try{var b=await (await fetch(s.photo)).blob(),f=new File([b],"salmer.jpg",{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:s.church+" – "+fmt(s.d)})}else{sm="Din browser kan ikke dele billeder. Gem billedet og vedhæft det i SMS’en."}}catch(e){}render()}
+function smsBanner(s){return '<div class="card" style="border-color:var(--acc)"><h2>Send SMS til præsten</h2><p class="mute" style="margin:0">'+esc(s.church)+(s.p?' v/ '+esc(s.p):'')+'</p><div>'+smsBtns(s)+'<button class="ghost" onclick="smsId=null;render()">Senere</button></div><p class="mute">'+(s.photo?'Tryk først på Send SMS, og derefter på Del billede, og vælg samtalen med præsten.':'Du har ikke tilføjet billede af salmerne. Tryk Rediger under gudstjenesten for at tilføje det.')+'</p><p class="mute">'+esc(sm)+'</p></div>'}
 function uniq(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i})}
 function cl(){return st.user.region.indexOf("Midtdjurs")===0?CH:uniq(S.map(function(s){return s.church}).concat([st.user.church]))}
 function pl(){return st.user.region.indexOf("Midtdjurs")===0?Object.keys(PRIESTS):uniq(S.map(function(s){return s.p}).concat([st.user.priest]))}
@@ -142,13 +147,13 @@ function saveSvc(){var v=function(i){return document.getElementById(i).value.tri
 if(!v("f_d")||!getc("f_c")){document.getElementById("fe").textContent="Skriv dato og kirke.";return}
 var o={id:ed.id,d:v("f_d"),t:ed.t||"10:00",title:v("f_ti")||"Gudstjeneste",church:getc("f_c"),p:getc("f_p"),tel:ed.tel||"",photo:ed.photo||""};
 if(o.id){S=S.map(function(s){return s.id===o.id?o:s})}else{o.id=S.reduce(function(m,s){return Math.max(m,s.id)},0)+1;S.push(o)}
-var n=v("f_n");if(n==="")delete st.att[o.id];else st.att[o.id]=parseInt(n);ed=null;sv();render()}
+var n=v("f_n");if(n==="")delete st.att[o.id];else st.att[o.id]=parseInt(n);smsId=(n===""||(st.sms&&st.sms[o.id]))?null:o.id;ed=null;sv();render()}
 function delSvc(id){S=S.filter(function(s){return s.id!==id});delete st.att[id];if(sel===id)sel=null;dl=null;sv();render()}
-function svcCard(s,reg){var b=dl===s.id?'<span class="mute">Slet denne? </span><button onclick="delSvc('+s.id+')">Ja, slet</button><button class="ghost" onclick="dl=null;render()">Fortryd</button>':(reg?'':'<button onclick="tab=\'guds\';pick('+s.id+')">Registrér</button>')+'<button class="ghost" onclick="editSvc('+s.id+')">Rediger</button><button class="ghost" onclick="dl='+s.id+';render()">Slet</button>';
-return '<div class="card"><b>'+esc(s.church)+'</b><div class="mute">'+esc(fmt(s.d))+' · '+esc(s.p)+'</div>'+(reg?'<div>'+st.att[s.id]+' voksne · '+fp(1+st.att[s.id]/2)+' kryds</div>':'')+(s.photo?'<img class="pv" src="'+s.photo+'" alt="Salmer" style="max-height:140px">':'')+'<div>'+b+'</div></div>'}
+function svcCard(s,reg){var b=dl===s.id?'<span class="mute">Slet denne? </span><button onclick="delSvc('+s.id+')">Ja, slet</button><button class="ghost" onclick="dl=null;render()">Fortryd</button>':(reg?smsBtns(s):'')+'<button class="ghost" onclick="editSvc('+s.id+')">Rediger</button><button class="ghost" onclick="dl='+s.id+';render()">Slet</button>';
+return '<div class="card"><b>'+esc(s.church)+'</b><div class="mute">'+esc(fmt(s.d))+' · '+esc(s.p)+'</div>'+(reg?'<div>'+st.att[s.id]+' voksne · '+fp(1+st.att[s.id]/2)+' kryds</div><div class="mute">SMS '+(st.sms&&st.sms[s.id]?'sendt ✓':'ikke sendt endnu')+'</div>':'')+(s.photo?'<img class="pv" src="'+s.photo+'" alt="Salmer" style="max-height:140px">':'')+'<div>'+b+'</div></div>'}
 function status2(){var h='<h1>Status</h1>',cnt=0,adults=0,rest=[];
 h+=ed?form():'<button onclick="newSvc()">+ Registrér gudstjeneste</button><p class="mute" style="margin:6px 0 0">Glemt at bruge appen? Tilføj en gudstjeneste bagud her.</p>';
-var reg='',td=iso(new Date());S.forEach(function(s){if(s.d>td)return;if(st.att[s.id]==null){rest.push(s);return}cnt++;adults+=st.att[s.id];reg+=svcCard(s,true)});
+if(!ed&&smsId!=null){var ss=S.filter(function(x){return x.id===smsId})[0];if(ss&&st.att[ss.id]!=null)h+=smsBanner(ss)}var reg='',td=iso(new Date());S.forEach(function(s){if(s.d>td)return;if(st.att[s.id]==null){rest.push(s);return}cnt++;adults+=st.att[s.id];reg+=svcCard(s,true)});
 h+='<div class="card"><div class="big">'+cnt+'</div><div class="mute">gudstjenester besøgt · '+fp(pts())+' af '+fp(st.user.goal||15)+' krydser</div></div>';
 h+=cnt?reg+'<p class="mute">Voksne i alt: '+adults+'</p>':'<div class="card mute">Du har ikke registreret nogen endnu.</div>';
 
@@ -178,7 +183,7 @@ return '<div class="card" style="border-color:var(--acc)"><h2>'+esc(s.church)+' 
 '<p class="mute">SMS kan ikke vedhæfte billedet automatisk. Brug &quot;Del billede&quot;, eller vedhæft det selv i SMS’en.</p><p class="mute" id="m">'+esc(msg)+'</p></div>'}
 function gotPhoto(i){var f=i.files&&i.files[0];if(!f)return;photoFile=f;var r=new FileReader();r.onload=function(){photo=r.result;var a=document.getElementById("ad").value;render();document.getElementById("ad").value=a};r.readAsDataURL(f)}
 function saveAtt(id){st.att[id]=parseInt(document.getElementById("ad").value);save();msg="Deltagelse gemt.";render()}
-function doSms(id){var s=S.filter(function(x){return x.id===id})[0],n=document.getElementById("ad").value;location.href=smsHref(s,n);return false}
+function doSms(id){var s=S.filter(function(x){return x.id===id})[0],n=document.getElementById("ad").value;st.sms=st.sms||{};st.sms[id]=1;save();location.href=smsHref(s,n);return false}
 function sharePhoto(){try{if(navigator.canShare&&navigator.canShare({files:[photoFile]})){navigator.share({files:[photoFile],title:"Salmer"}).catch(function(){})}else{document.getElementById("m").textContent="Din browser kan ikke dele billeder her. Vedhæft det i stedet manuelt."}}catch(e){document.getElementById("m").textContent="Deling virkede ikke her."}}
 function status(){var ids=Object.keys(st.att),adults=0;
 var h='<h1>Status</h1><div class="card"><div class="big">'+ids.length+'</div><div class="mute">gudstjenester besøgt</div></div>';
