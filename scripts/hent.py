@@ -118,8 +118,48 @@ def syddjurs():
     return ud
 
 
+# ---------- Norddjurs Midt (ChurchDesk-widget) ----------
+DAGE = "Mandag|Tirsdag|Onsdag|Torsdag|Fredag|Lørdag|Søndag"
+MND = {"januar": 1, "februar": 2, "marts": 3, "april": 4, "maj": 5, "juni": 6,
+       "juli": 7, "august": 8, "september": 9, "oktober": 10, "november": 11, "december": 12}
+CD = ("https://widget.churchdesk.com/da/w/2388/event/dQVGSJogsSrK/{}/1422990/-/-/-/-/-/or/list"
+      "?frameId=dQVGSJogsSrK-1&excludeId=")
+CD_PAT = re.compile(
+    r"\b[A-ZÆØÅ]{3,4}\.\s+\d{1,2}\s+(.+?)\s+(?:" + DAGE + r")\s+(\d{1,2})\.\s+([a-zæøå]+)\s+(\d{4}),"
+    r"\s+kl\.\s*(\d{1,2})[:.](\d{2})\s*(.*)$")
+
+
+def parse_cd(soup):
+    ud = []
+    for a in soup.find_all("a", href=True):
+        m = CD_PAT.search(tekst(a))
+        if not m or m[3].lower() not in MND:
+            continue
+        rest = m[7].strip()
+        km = re.search(r"(?i)\b(kirke|kapel|sognehus|sognegård|præstegård)\b", rest)
+        church, p = (rest[:km.end()].strip(), rest[km.end():].strip()) if km else (rest, "")
+        ud.append({"d": f"{m[4]}-{MND[m[3].lower()]:02d}-{int(m[2]):02d}",
+                   "t": f"{int(m[5]):02d}:{m[6]}", "title": m[1].strip(),
+                   "church": church, "p": p, "tel": ""})
+    return ud
+
+
+def norddjurs():
+    ud, set_ = [], set()
+    for side in range(1, 13):
+        ny = [e for e in parse_cd(BeautifulSoup(hent(CD.format(side)), "html.parser"))
+              if (e["d"], e["t"], e["title"], e["church"]) not in set_]
+        if not ny:
+            break
+        for e in ny:
+            set_.add((e["d"], e["t"], e["title"], e["church"]))
+        ud += ny
+    return ud
+
+
 OMRAADER = {"midtdjurs": ("Midtdjurs", midtdjurs),
-            "syddjurs": ("Syddjurs Provsti", syddjurs)}
+            "syddjurs": ("Syddjurs Provsti", syddjurs),
+            "norddjurs": ("Norddjurs Midt", norddjurs)}
 
 
 def main():
