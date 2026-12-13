@@ -19,10 +19,10 @@ label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
 input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:rgba(127,127,127,.12);color:var(--ink);font:inherit}
 button,.btn{display:inline-block;padding:11px 14px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:var(--accink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;margin:6px 6px 0 0}
 button.ghost,.btn.ghost{background:transparent;color:var(--acc)}
-.big{font-size:44px;font-weight:700;color:var(--acc);line-height:1}
+.big{font-size:44px;font-weight:700;color:var(--ink);line-height:1}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
-nav button{flex:1;margin:0 3px;background:transparent;color:var(--mute);border:0}
-nav button.on{color:var(--acc);background:var(--bg)}
+nav button{flex:1;margin:0 3px;background:transparent;color:var(--ink);opacity:.75;border:0}
+nav button.on{color:var(--accink);background:var(--acc);opacity:1}
 .row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
 img.pv{max-width:100%;border-radius:10px;margin-top:8px}
@@ -115,7 +115,12 @@ if(i===0)doc.querySelectorAll('a[href*="currentPage"]').forEach(function(a){var 
 var n=0;all.forEach(function(e){if(S.some(function(s){return s.d===e.d&&s.t===e.t&&s.church===e.church&&s.p===e.p}))return;e.id=S.reduce(function(x,s){return Math.max(x,s.id)},0)+1;e.tel=tels[e.p]||"";S.push(e);n++});
 if(n)sv();gm=all.length?(n+" nye gudstjenester hentet ("+all.length+" fundet)."):"Fandt ingen gudstjenester på siden. Den er måske bygget anderledes.";render()}
 catch(e){gm="Kunne ikke hente siden. Prøv igen, eller skift proxy under Avanceret.";render()}}
-function linkCard(){return '<details class="card"'+(gm?" open":"")+'><summary><b>Hent gudstjenester fra et link</b></summary><p class="mute">Indsæt linket til din kirkes side med gudstjenester.</p><input id="lk" type="url" placeholder="https://…" value="'+esc(st.url||"")+'"><button onclick="hent()">Hent</button><p class="mute" id="lm">'+esc(gm)+'</p><details><summary class="mute">Avanceret</summary><label>Proxy-adresse (omgår browserens CORS-spærring)</label><input value="'+esc(st.proxy||"")+'" placeholder="https://api.allorigins.win/raw?url=" onchange="st.proxy=this.value.trim();save()"></details></details>'}
+function linkCard(){return '<details class="card"'+(gm?" open":"")+'><summary><b>Hent gudstjenester fra et link</b></summary><p class="mute">Indsæt linket til din kirkes side med gudstjenester.</p><input id="lk" type="url" placeholder="https://…" value="'+esc(st.url||(st.user.region.indexOf("Midtdjurs")===0?"https://www.midtdjurskirkerne.dk/kalender/gudstjenester":""))+'"><button onclick="hent()">Hent</button><p class="mute" id="lm">'+esc(gm)+'</p><details><summary class="mute">Avanceret</summary><label>Proxy-adresse (omgår browserens CORS-spærring)</label><input value="'+esc(st.proxy||"")+'" placeholder="https://api.allorigins.win/raw?url=" onchange="st.proxy=this.value.trim();save()"></details></details>'}
+var LINKS=[["Midtdjurs","https://www.midtdjurskirkerne.dk/kalender/gudstjenester"],["Norddjurs Midt","https://www.norddjursmidtpastorat.dk/gudstjenester"],["Syddjurs Provsti","https://provsti.dk/syddjurs/kalender"]];
+function lk(l,i){return '<div class="row" style="align-items:center"><a class="btn ghost" style="flex:1;text-align:center" target="_blank" rel="noopener" href="'+esc(l[1])+'">'+esc(l[0])+' ↗</a>'+(i>=0?'<button class="ghost" style="margin:6px 0 0" onclick="delLink('+i+')" aria-label="Fjern">✕</button>':'')+'</div>'}
+function linksCard(){var u=st.links||[];return '<div class="card"><h2>Se gudstjenester i dit område</h2><p class="mute" style="margin:0">Åbner kirkens egen side.</p>'+LINKS.map(function(l){return lk(l,-1)}).join("")+u.map(function(l,i){return lk(l,i)}).join("")+'<details style="margin-top:16px"><summary class="mute">Tilføj eget link</summary><label>Navn</label><input id="ln"><label>Link</label><input id="lu" type="url" placeholder="https://…"><button onclick="addLink()">Tilføj</button></details></div>'}
+function addLink(){var n=document.getElementById("ln").value.trim(),u=document.getElementById("lu").value.trim();if(!n||!/^https?:\/\//.test(u))return;(st.links=st.links||[]).push([n,u]);save();render()}
+function delLink(i){st.links.splice(i,1);save();render()}
 function uniq(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i})}
 function cl(){return st.user.region.indexOf("Midtdjurs")===0?CH:uniq(S.map(function(s){return s.church}).concat([st.user.church]))}
 function pl(){return st.user.region.indexOf("Midtdjurs")===0?Object.keys(PRIESTS):uniq(S.map(function(s){return s.p}).concat([st.user.priest]))}
@@ -146,7 +151,7 @@ h+=ed?form():'<button onclick="newSvc()">+ Registrér gudstjeneste</button><p cl
 var reg='',td=iso(new Date());S.forEach(function(s){if(s.d>td)return;if(st.att[s.id]==null){rest.push(s);return}cnt++;adults+=st.att[s.id];reg+=svcCard(s,true)});
 h+='<div class="card"><div class="big">'+cnt+'</div><div class="mute">gudstjenester besøgt · '+fp(pts())+' af '+fp(st.user.goal||15)+' krydser</div></div>';
 h+=cnt?reg+'<p class="mute">Voksne i alt: '+adults+'</p>':'<div class="card mute">Du har ikke registreret nogen endnu.</div>';
-if(rest.length){h+='<h2 style="margin-top:18px">Ikke registreret</h2>';rest.forEach(function(s){h+=svcCard(s,false)})}
+
 return h}
 function sw(k,L){return L.map(function(c){return '<button class="sw" style="background:'+c+'" onclick="setC(\''+k+'\',\''+c+'\')" aria-label="'+c+'"></button>'}).join("")+'<input type="color" value="'+(st[k]||L[0])+'" oninput="setC(\''+k+'\',this.value)">'}
 function resetBg(){delete st.bg;delete st.card;delete st.btn;save();render()}
@@ -156,7 +161,7 @@ function mkBackup(){var c=btoa(unescape(encodeURIComponent(JSON.stringify(st,fun
 function restore(){var m=document.getElementById("bkm");try{var o=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("bk").value.trim()))));if(!o||!o.user)throw 0;st=o;if(st.svc)S=st.svc;save();render()}catch(e){m.textContent="Koden kunne ikke læses. Tjek, at hele koden er indsat."}}
 function bgcard(){return '<div class="card"><h2>Baggrundsfarve</h2>'+BGS.map(function(c){return '<button class="sw" style="background:'+c+'" onclick="setBg(\''+c+'\')" aria-label="'+c+'"></button>'}).join("")+'<div><label>Egen farve</label><input type="color" value="'+(st.bg||"#f6f4ef")+'" oninput="setBg(this.value)"></div><label>Farve i boksene</label>'+sw('card',CARDS)+'<label>Farve på knapper</label>'+sw('btn',BTNS)+'<div><button class="ghost" onclick="resetBg()">Nulstil alle farver</button></div></div>'}
 function guds(){var today=iso(new Date());var list=S.filter(function(s){return onlyToday?s.d===today:(allMode||s.d>=today)});
-var h='<h1>Gudstjenester</h1><p class="mute">'+esc(st.user.region)+(st.user.region.indexOf("Midtdjurs")===0?" · eksempeldata":"")+'</p><div><button class="'+(onlyToday||allMode?"ghost":"")+'" onclick="onlyToday=false;allMode=false;render()">Kommende</button><button class="'+(onlyToday?"":"ghost")+'" onclick="onlyToday=true;allMode=false;render()">I dag</button><button class="'+(allMode?"":"ghost")+'" onclick="allMode=true;onlyToday=false;render()">Alle</button></div>'+linkCard();
+var h='<h1>Gudstjenester</h1><p class="mute">'+esc(st.user.region)+(st.user.region.indexOf("Midtdjurs")===0?" · eksempeldata":"")+'</p><div><button class="'+(onlyToday||allMode?"ghost":"")+'" onclick="onlyToday=false;allMode=false;render()">Kommende</button><button class="'+(onlyToday?"":"ghost")+'" onclick="onlyToday=true;allMode=false;render()">I dag</button><button class="'+(allMode?"":"ghost")+'" onclick="allMode=true;onlyToday=false;render()">Alle</button></div>'+linksCard();
 if(sel){h+=panel(S.filter(function(s){return s.id===sel})[0])}
 if(!list.length)h+='<div class="card mute">Ingen gudstjenester at vise.'+(st.user.region.indexOf("Midtdjurs")===0?"":" Tilføj dem under Status.")+'</div>';
 list.forEach(function(s){var done=st.att[s.id]!=null;
