@@ -1,0 +1,575 @@
+{
+ "opdateret": "2026-12-13",
+ "omraader": {
+  "midtdjurs": {
+   "navn": "Midtdjurs",
+   "gudstjenester": [
+    {
+     "d": "2026-12-13",
+     "t": "10:00",
+     "title": "Gudstjeneste",
+     "church": "Marie Magdalene Kirke",
+     "p": "Tina Skov Løbner",
+     "tel": "86394043"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "10:00",
+     "title": "Gudstjeneste",
+     "church": "Marie Magdalene Kirke",
+     "p": "Tina Skov Løbner",
+     "tel": "86394043"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "10:30",
+     "title": "Gudstjeneste",
+     "church": "Skarresø Kirke",
+     "p": "Emilie Louise Nielsen",
+     "tel": "40200818"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "10:30",
+     "title": "Gudstjeneste og syng julen ind",
+     "church": "Tøstrup Kirke",
+     "p": "Susanne Munk Hjørlund",
+     "tel": "22974852"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "10:30",
+     "title": "Gudstjeneste",
+     "church": "Skarresø Kirke",
+     "p": "Emilie Louise Nielsen",
+     "tel": "40200818"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "10:30",
+     "title": "Gudstjeneste og syng julen ind",
+     "church": "Tøstrup Kirke",
+     "p": "Susanne Munk Hjørlund",
+     "tel": "22974852"
+    },
+    {
+     "d": "2026-12-15",
+     "t": "09:30",
+     "title": "Snart-jul-gudstjeneste for Pindstrup børnehus og dagplejere",
+     "church": "Pindstrup Kirke",
+     "p": "Torben Jensen",
+     "tel": "28142806"
+    },
+    {
+     "d": "2026-12-15",
+     "t": "09:30",
+     "title": "Snart-jul-gudstjeneste for Pindstrup børnehus og dagplejere",
+     "church": "Pindstrup Kirke",
+     "p": "Torben Jensen",
+     "tel": "28142806"
+    },
+    {
+     "d": "2026-12-16",
+     "t": "09:00",
+     "title": "Snart-jul-gudstjeneste for Realskolens indskoling",
+     "church": "Marie Magdalene Kirke",
+     "p": "Torben Jensen",
+     "tel": "28142806"
+    },
+    {
+     "d": "2026-12-16",
+     "t": "09:00",
+     "title": "Juleafslutning for Dagplejerne",
+     "church": "Nimtofte Kirke",
+     "p": "Susanne Munk Hjørlund",
+     "tel": "22974852"
+    },
+    {
+     "d": "2026-12-16",
+     "t": "09:00",
+     "title": "Snart-jul-gudstjeneste for Realskolens indskoling",
+     "church": "Marie Magdalene Kirke",
+     "p": "Torben Jensen",
+     "tel": "28142806"
+    },
+    {
+     "d": "2026-12-16",
+     "t": "09:00",
+     "title": "Juleafslutning for Dagplejerne",
+     "church": "Nimtofte Kirke",
+     "p": "Susanne Munk Hjørlund",
+     "tel": "22974852"
+    },
+    {
+     "d": "2026-12-16",
+     "t": "10:00",
+     "title": "Juleafslutning for Børnehuset",
+     "church": "Nimtofte Kirke",
+     "p": "Susanne Munk Hjørlund",
+     "tel": "22974852"
+    },
+    {
+     "d": "2026-12-16",
+     "t": "10:00",
+     "title": "Juleafslutning for Børnehuset",
+     "church": "Nimtofte Kirke",
+     "p": "Susanne Munk Hjørlund",
+     "tel": "22974852"
+    },
+    {
+     "d": "2026-12-17",
+     "t": "08:15",
+     "title": "Juleafslutning for Midtdjurs Friskole",
+     "church": "Nimtofte Kirke",
+     "p": "Susanne Munk Hjørlund",
+     "tel": "22974852"
+    },
+    {
+     "d": "2026-12-17",
+     "t": "08:15",
+     "title": "Juleafslutning for Midtdjurs Friskole",
+     "church": "Nimtofte Kirke",
+     "p": "Susanne Munk Hjørlund",
+     "tel": "22974852"
+    },
+    {
+     "d": "2026-12-17",
+     "t": "10:30",
+     "title": "Julegudstjeneste for Bo- & aktivitetscentret",
+     "church": "Marie Magdalene Kirke",
+     "p": "Torben Jensen",
+     "tel": "28142806"
+    },
+    {
+     "d": "2026-12-17",
+     "t": "10:30",
+     "title": "Julegudstjeneste for Pindstrupskolen",
+     "church": "Pindstrup Kirke",
+     "p": "Mariann Kristiansen",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-17",
+     "t": "10:30",
+     "title": "Julegudstjeneste for Bo- & aktivitetscentret",
+     "church": "Marie Magdalene Kirke",
+     "p": "Torben Jensen",
+     "tel": "28142806"
+    },
+    {
+     "d": "2026-12-17",
+     "t": "10:30",
+     "title": "Julegudstjeneste for Pindstrupskolen",
+     "church": "Pindstrup Kirke",
+     "p": "Mariann Kristiansen",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-18",
+     "t": "08:30",
+     "title": "Juleafslutning for Marienhoffskolen",
+     "church": "Marie Magdalene Kirke",
+     "p": "Torben Jensen Indskoling kl. 8.45 Mellemskolen kl.…",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-18",
+     "t": "10:00",
+     "title": "Ældregudstjeneste og juleafslutning",
+     "church": "Ringparken, Ndr. Ringvej 9k, Ryomgård",
+     "p": "Tina Skov Løbner Vi hører…",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-20",
+     "t": "10:30",
+     "title": "Gudstjeneste",
+     "church": "Nimtofte Kirke",
+     "p": "Susanne Munk Hjørlund",
+     "tel": "22974852"
+    },
+    {
+     "d": "2026-12-20",
+     "t": "10:30",
+     "title": "Gudstjeneste",
+     "church": "Kolind Kirke",
+     "p": "Emilie Louise Nielsen",
+     "tel": "40200818"
+    },
+    {
+     "d": "2026-12-20",
+     "t": "19:00",
+     "title": "Gudstjeneste",
+     "church": "Marie Magdalene Kirke",
+     "p": "Torben Jensen Denne aften er det 4. søndag i advent,…",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-23",
+     "t": "10:30",
+     "title": "Julegudstjeneste",
+     "church": "Frejasvænge, Bugtrupvej 39, 8560 Kolind",
+     "p": "Susanne Munk Hjørlund",
+     "tel": "22974852"
+    },
+    {
+     "d": "2026-12-23",
+     "t": "16:00",
+     "title": "Julegudstjeneste",
+     "church": "Marie Magdalene Kirke",
+     "p": "Torben Jensen Vi fejrer igen forskudt juleaften. Det…",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-24",
+     "t": "09:00",
+     "title": "Familiegudstjeneste",
+     "church": "Kolind Kirke",
+     "p": "Emilie Louise Nielsen",
+     "tel": "40200818"
+    },
+    {
+     "d": "2026-12-24",
+     "t": "11:00",
+     "title": "Jul i børnehøjde",
+     "church": "OBS: Det er kl. 11.00 i Pindstrup Kirke",
+     "p": "Tina Skov Løbner Hende Maria dér -…",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-24",
+     "t": "13:30",
+     "title": "Julegudstjeneste",
+     "church": "Koed Kirke",
+     "p": "Torben Jensen",
+     "tel": "28142806"
+    },
+    {
+     "d": "2026-12-24",
+     "t": "13:30",
+     "title": "Julegudstjeneste",
+     "church": "Nødager Kirke",
+     "p": "Susanne Munk Hjørlund",
+     "tel": "22974852"
+    },
+    {
+     "d": "2026-12-24",
+     "t": "14:00",
+     "title": "Julegudstjeneste",
+     "church": "Ebdrup Kirke",
+     "p": "Emilie Louise Nielsen",
+     "tel": "40200818"
+    },
+    {
+     "d": "2026-12-24",
+     "t": "14:30",
+     "title": "Julegudstjeneste",
+     "church": "Tøstrup Kirke",
+     "p": "Susanne Munk Hjørlund",
+     "tel": "22974852"
+    },
+    {
+     "d": "2026-12-24",
+     "t": "14:45",
+     "title": "Julegudstjeneste",
+     "church": "Pindstrup Kirke",
+     "p": "Torben Jensen",
+     "tel": "28142806"
+    },
+    {
+     "d": "2026-12-24",
+     "t": "15:00",
+     "title": "Julegudstjeneste",
+     "church": "Skarresø Kirke",
+     "p": "Emilie Louise Nielsen",
+     "tel": "40200818"
+    },
+    {
+     "d": "2026-12-24",
+     "t": "15:30",
+     "title": "Julegudstjeneste",
+     "church": "Nimtofte Kirke",
+     "p": "Susanne Munk Hjørlund",
+     "tel": "22974852"
+    },
+    {
+     "d": "2026-12-24",
+     "t": "16:00",
+     "title": "Julegudstjeneste",
+     "church": "Kolind Kirke",
+     "p": "Emilie Louise Nielsen",
+     "tel": "40200818"
+    },
+    {
+     "d": "2026-12-24",
+     "t": "16:00",
+     "title": "Julegudstjeneste",
+     "church": "Marie Magdalene Kirke",
+     "p": "Tina Skov Løbner",
+     "tel": "86394043"
+    },
+    {
+     "d": "2026-12-25",
+     "t": "10:00",
+     "title": "Gudstjeneste",
+     "church": "Marie Magdalene Kirke",
+     "p": "Tina Skov Løbner",
+     "tel": "86394043"
+    },
+    {
+     "d": "2026-12-25",
+     "t": "10:30",
+     "title": "Gudstjeneste",
+     "church": "Tøstrup Kirke",
+     "p": "Susanne Munk Hjørlund",
+     "tel": "22974852"
+    },
+    {
+     "d": "2026-12-25",
+     "t": "10:30",
+     "title": "Gudstjeneste",
+     "church": "Tøstrup Kirke",
+     "p": "Susanne Munk Hjørlund",
+     "tel": "22974852"
+    },
+    {
+     "d": "2026-12-25",
+     "t": "11:30",
+     "title": "Julegudstjeneste for ukrainere og danskere",
+     "church": "Marie Magdalene Kirke",
+     "p": "Torben Jensen Velkommen til denne stemningsfulde…",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-26",
+     "t": "10:30",
+     "title": "Gudstjeneste",
+     "church": "Nimtofte Kirke",
+     "p": "Susanne Munk Hjørlund",
+     "tel": "22974852"
+    },
+    {
+     "d": "2026-12-27",
+     "t": "10:30",
+     "title": "Gudstjeneste",
+     "church": "Kolind Kirke",
+     "p": "Emilie Louise Nielsen",
+     "tel": "40200818"
+    },
+    {
+     "d": "2026-12-27",
+     "t": "19:00",
+     "title": "Gudstjeneste",
+     "church": "Marie Magdalene Kirke",
+     "p": "Tina Skov Løbner Julen varer jo lige til påske –…",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-31",
+     "t": "13:30",
+     "title": "Nytårsgudstjeneste",
+     "church": "Nødager Kirke",
+     "p": "Susanne Munk Hjørlund Efterfølgende ønsker vi hinanden godt…",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-31",
+     "t": "15:00",
+     "title": "Gudstjeneste",
+     "church": "Tøstrup Kirke",
+     "p": "Susanne Munk Hjørlund Efterfølgende ønsker vi hinanden godt…",
+     "tel": ""
+    }
+   ]
+  },
+  "syddjurs": {
+   "navn": "Syddjurs Provsti",
+   "gudstjenester": [
+    {
+     "d": "2026-12-13",
+     "t": "14:00",
+     "title": "Gudstjeneste",
+     "church": "Hornslet Kirke",
+     "p": "Andreas Skovbo Meng",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-20",
+     "t": "10:30",
+     "title": "Gudstjeneste m. kirkekaffe",
+     "church": "Hornslet Kirke",
+     "p": "Lene Marie Kallesen Hauge",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-23",
+     "t": "10:30",
+     "title": "Familiejulegudstjeneste",
+     "church": "Hornslet Kirke",
+     "p": "Lene Marie Kallesen Hauge",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-24",
+     "t": "10:30",
+     "title": "Familiejulegudstjeneste",
+     "church": "Hornslet Kirke",
+     "p": "Lene Marie Kallesen Hauge",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-24",
+     "t": "12:00",
+     "title": "Julegudstjeneste",
+     "church": "Hornslet Kirke",
+     "p": "Lene Marie Kallesen Hauge",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-24",
+     "t": "13:00",
+     "title": "Julegudstjeneste",
+     "church": "Hornslet Kirke",
+     "p": "Lene Marie Kallesen Hauge",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-24",
+     "t": "14:00",
+     "title": "Julegudstjeneste",
+     "church": "Hornslet Kirke",
+     "p": "Andreas Skovbo Meng",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-24",
+     "t": "15:00",
+     "title": "Julegudstjeneste",
+     "church": "Hornslet Kirke",
+     "p": "Andreas Skovbo Meng",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-25",
+     "t": "10:30",
+     "title": "Juledag",
+     "church": "Hornslet Kirke",
+     "p": "Lene Marie Kallesen Hauge",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-26",
+     "t": "10:30",
+     "title": "2. juledag",
+     "church": "Hornslet Kirke",
+     "p": "Andreas Skovbo Meng",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-27",
+     "t": "10:30",
+     "title": "Julesøndag",
+     "church": "Hornslet Kirke",
+     "p": "Andreas Skovbo Meng",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-01",
+     "t": "16:00",
+     "title": "Nytårsdag",
+     "church": "Hornslet Kirke",
+     "p": "Lene Marie Kallesen Hauge",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-03",
+     "t": "10:30",
+     "title": "Gudstjeneste",
+     "church": "Hornslet Kirke",
+     "p": "Lene Marie Kallesen Hauge",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-10",
+     "t": "10:30",
+     "title": "Gudstjeneste",
+     "church": "Hornslet Kirke",
+     "p": "Andreas Skovbo Meng",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-17",
+     "t": "10:30",
+     "title": "Gudstjeneste",
+     "church": "Hornslet Kirke",
+     "p": "Lene Marie Kallesen Hauge",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-24",
+     "t": "16:00",
+     "title": "PULS",
+     "church": "Hornslet Kirke",
+     "p": "Andreas Skovbo Meng",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-31",
+     "t": "10:30",
+     "title": "Gudstjeneste",
+     "church": "Hornslet Kirke",
+     "p": "Lene Marie Kallesen Hauge",
+     "tel": ""
+    },
+    {
+     "d": "2027-02-07",
+     "t": "10:30",
+     "title": "Fastelavnsgudstjeneste for hele familien",
+     "church": "Hornslet Kirke",
+     "p": "Lene Marie Kallesen Hauge",
+     "tel": ""
+    },
+    {
+     "d": "2027-02-14",
+     "t": "10:30",
+     "title": "Gudstjeneste",
+     "church": "Hornslet Kirke",
+     "p": "Andreas Skovbo Meng",
+     "tel": ""
+    },
+    {
+     "d": "2027-02-21",
+     "t": "10:30",
+     "title": "Gudstjeneste",
+     "church": "Hornslet Kirke",
+     "p": "Andreas Skovbo Meng",
+     "tel": ""
+    },
+    {
+     "d": "2027-02-28",
+     "t": "16:00",
+     "title": "PULS",
+     "church": "Hornslet Kirke",
+     "p": "Lene Marie Kallesen Hauge",
+     "tel": ""
+    },
+    {
+     "d": "2027-03-07",
+     "t": "10:30",
+     "title": "Gudstjeneste",
+     "church": "Hornslet Kirke",
+     "p": "Andreas Skovbo Meng",
+     "tel": ""
+    },
+    {
+     "d": "2027-03-14",
+     "t": "09:00",
+     "title": "Gudstjeneste",
+     "church": "Hornslet Kirke",
+     "p": "Lene Marie Kallesen Hauge",
+     "tel": ""
+    }
+   ]
+  }
+ }
+}
