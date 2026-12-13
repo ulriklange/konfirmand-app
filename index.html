@@ -61,8 +61,8 @@ function fmt(s){return new Date(s+"T12:00:00").toLocaleDateString("da-DK",{weekd
 function phoneOf(s){return s.tel||PRIESTS[s.p]||(st.user&&st.user.priest===s.p?st.user.tel:"")||(st.user&&st.user.tel)||""}
 function gcal(s){var a=s.d.replace(/-/g,"")+"T"+s.t.replace(":","")+"00";var h=parseInt(s.t)+1;var b=s.d.replace(/-/g,"")+"T"+String(h).padStart(2,"0")+s.t.slice(3)+"00";
 return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(s.title+" – "+s.church)+"&dates="+a+"/"+b+"&ctz=Europe/Copenhagen&details="+encodeURIComponent("Præst: "+s.p)+"&location="+encodeURIComponent(s.church)}
-function smsHref(s,n){var ios=/iPhone|iPad/.test(navigator.userAgent);var body="Hej"+(s.p?" "+s.p:"")+", jeg deltog i gudstjenesten i "+s.church+" "+fmt(s.d)+" med "+n+" voksne. Billede af salmerne kommer her. Mvh "+(st.user?st.user.name:"");
-return "sms:"+phoneOf(s)+(ios?"&":"?")+"body="+encodeURIComponent(body)}
+function smsHref(s,n){var ios=/iPhone|iPad/.test(navigator.userAgent);var pn=st.user.priest||s.p,body="Hej"+(pn?" "+pn:"")+", jeg deltog i gudstjenesten i "+s.church+" "+fmt(s.d)+" med "+n+" voksne. Billede af salmerne kommer her. Mvh "+(st.user?st.user.name:"");
+return "sms:"+(st.user.tel||phoneOf(s))+(ios?"&":"?")+"body="+encodeURIComponent(body)}
 
 function render(){
 var h="";
@@ -125,7 +125,7 @@ var smsId=null,sm="";
 function smsBtns(s){return '<button onclick="smsReg('+s.id+')">Send SMS</button>'+(s.photo?'<button class="ghost" onclick="sharePic('+s.id+')">Del billede</button>':'')}
 function smsReg(id){var s=S.filter(function(x){return x.id===id})[0];if(!s)return;st.sms=st.sms||{};st.sms[id]=1;save();sm="";location.href=smsHref(s,st.att[id]||0);setTimeout(render,400)}
 async function sharePic(id){var s=S.filter(function(x){return x.id===id})[0];if(!s||!s.photo)return;try{var b=await (await fetch(s.photo)).blob(),f=new File([b],"salmer.jpg",{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:s.church+" – "+fmt(s.d)})}else{sm="Din browser kan ikke dele billeder. Gem billedet og vedhæft det i SMS’en."}}catch(e){}render()}
-function smsBanner(s){return '<div class="card" style="border-color:var(--acc)"><h2>Send SMS til præsten</h2><p class="mute" style="margin:0">'+esc(s.church)+(s.p?' v/ '+esc(s.p):'')+'</p><div>'+smsBtns(s)+'<button class="ghost" onclick="smsId=null;render()">Senere</button></div><p class="mute">'+(s.photo?'Tryk først på Send SMS, og derefter på Del billede, og vælg samtalen med præsten.':'Du har ikke tilføjet billede af salmerne. Tryk Rediger under gudstjenesten for at tilføje det.')+'</p><p class="mute">'+esc(sm)+'</p></div>'}
+function smsBanner(s){return '<div class="card" style="border-color:var(--acc)"><h2>Send SMS til præsten</h2><p class="mute" style="margin:0">'+esc(s.church)+((st.user.priest||s.p)?' v/ '+esc(st.user.priest||s.p):'')+'</p><div>'+smsBtns(s)+'<button class="ghost" onclick="smsId=null;render()">Senere</button></div><p class="mute">'+(s.photo?'Tryk først på Send SMS, og derefter på Del billede, og vælg samtalen med præsten.':'Du har ikke tilføjet billede af salmerne. Tryk Rediger under gudstjenesten for at tilføje det.')+'</p><p class="mute">'+esc(sm)+'</p></div>'}
 function uniq(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i})}
 function cl(){return st.user.region.indexOf("Midtdjurs")===0?CH:uniq(S.map(function(s){return s.church}).concat([st.user.church]))}
 function pl(){return st.user.region.indexOf("Midtdjurs")===0?Object.keys(PRIESTS):uniq(S.map(function(s){return s.p}).concat([st.user.priest]))}
