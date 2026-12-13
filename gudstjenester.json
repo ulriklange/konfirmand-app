@@ -570,6 +570,475 @@
      "tel": ""
     }
    ]
+  },
+  "norddjurs": {
+   "navn": "Norddjurs Midt",
+   "gudstjenester": [
+    {
+     "d": "2026-12-13",
+     "t": "11:00",
+     "title": "3. Advent - Gudtjeneste Fjellerup med mini konfirmander",
+     "church": "Fjellerup kirke",
+     "p": "Vibeke Høggaard Sommer",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-13",
+     "t": "11:00",
+     "title": "3. Advent - Gudstjeneste Ålsø",
+     "church": "Ålsø Kirke",
+     "p": "Inger Lise Gram",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-13",
+     "t": "11:00",
+     "title": "3. Advent - Lucia, de 9 læsninger og fællesspisning Trustrup",
+     "church": "Trustrup Kirke",
+     "p": "Kathrine Gents",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-13",
+     "t": "14:00",
+     "title": "3. Advent - Gudstjeneste med Lucia Stenvad",
+     "church": "Stenvad Kirke",
+     "p": "Vibeke Høggaard Sommer",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-16",
+     "t": "19:00",
+     "title": "De 9 læsninger m. koret \"Courage\"",
+     "church": "Fjellerup kirke",
+     "p": "",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-20",
+     "t": "09:30",
+     "title": "4. Advent - Gudstjeneste Glesborg Sognehus",
+     "church": "Glesborg sognehus",
+     "p": "Maria Behrenthz",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-20",
+     "t": "11:00",
+     "title": "4. Advent - Gudstjeneste Lyngby",
+     "church": "Lyngby Kirke",
+     "p": "Vibeke Høggaard Sommer",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-20",
+     "t": "11:00",
+     "title": "4. Advent - Gudstjeneste Hoed",
+     "church": "Hoed Kirke",
+     "p": "Maria Behrenthz",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-20",
+     "t": "14:00",
+     "title": "4. Advent - Børnegudstjeneste Ørum",
+     "church": "Ørum Kirke",
+     "p": "Vibeke Høggaard Sommer",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-24",
+     "t": "11:00",
+     "title": "Juleaftensgudstjeneste Vejlby",
+     "church": "Vejlby kirke",
+     "p": "Anja Grønne Mathiassen",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-24",
+     "t": "11:30",
+     "title": "Juleaftensgudstjeneste Ørum",
+     "church": "Ørum Kirke",
+     "p": "Vibeke Høggaard Sommer",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-24",
+     "t": "13:00",
+     "title": "Juleaftensgudstjeneste Fjellerup",
+     "church": "Fjellerup kirke",
+     "p": "Inger Lise Gram",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-24",
+     "t": "13:00",
+     "title": "Juleaftensgudstjeneste Trustrup",
+     "church": "Trustrup Kirke",
+     "p": "Kathrine Gents",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-24",
+     "t": "13:00",
+     "title": "Juleaftensgudstjeneste Stenvad",
+     "church": "Stenvad Kirke",
+     "p": "Vibeke Høggaard Sommer",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-24",
+     "t": "13:00",
+     "title": "Juleaftensgudstjeneste Hoed",
+     "church": "Hoed Kirke",
+     "p": "Maria Behrenthz",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-24",
+     "t": "14:30",
+     "title": "Juleaftensgudstjeneste Fjellerup",
+     "church": "Fjellerup kirke",
+     "p": "Inger Lise Gram",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-24",
+     "t": "14:30",
+     "title": "Juleaftensgudstjeneste Albøge",
+     "church": "Albøge Kirke",
+     "p": "Kathrine Gents",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-24",
+     "t": "14:30",
+     "title": "Juleaftensgudstjeneste Ginnerup",
+     "church": "Ginnerup Kirke",
+     "p": "Vibeke Høggaard Sommer",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-24",
+     "t": "14:30",
+     "title": "Juleaftensgudstjeneste Homå",
+     "church": "Homå Kirke",
+     "p": "Maria Behrenthz",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-24",
+     "t": "16:00",
+     "title": "Juleaftensgudstjeneste Ålsø",
+     "church": "Ålsø Kirke",
+     "p": "Maria Behrenthz",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-25",
+     "t": "09:30",
+     "title": "1. juledagsgudstjeneste Stenvad",
+     "church": "Stenvad Kirke",
+     "p": "Kathrine Gents",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-25",
+     "t": "11:00",
+     "title": "1. Juledagsgudstjeneste Ålsø",
+     "church": "Ålsø Kirke",
+     "p": "Maria Behrenthz",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-26",
+     "t": "11:00",
+     "title": "!2. Juledagsgudstjeneste Trustrup",
+     "church": "Trustrup Kirke",
+     "p": "Kathrine Gents",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-26",
+     "t": "11:00",
+     "title": "2. Juledagsgudstjeneste Ørum",
+     "church": "Ørum Kirke",
+     "p": "Vibeke Høggaard Sommer",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-31",
+     "t": "11:00",
+     "title": "Nytårsgudstjeneste Fjellerup",
+     "church": "Fjellerup kirke",
+     "p": "Kathrine Gents",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-31",
+     "t": "11:00",
+     "title": "Nytårsgudstjeneste Ørum",
+     "church": "Ørum Kirke",
+     "p": "Vibeke Høggaard Sommer",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-31",
+     "t": "13:00",
+     "title": "Nytårsgudstjeneste Lyngby",
+     "church": "Lyngby Kirke",
+     "p": "Kathrine Gents",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-01",
+     "t": "19:00",
+     "title": "Nytårsgudstjeneste Homå",
+     "church": "Homå Kirke",
+     "p": "Maria Behrenthz",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-03",
+     "t": "09:30",
+     "title": "Gudstjeneste Stenvad",
+     "church": "Stenvad Kirke",
+     "p": "Kathrine Gents",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-03",
+     "t": "11:00",
+     "title": "Gudstjeneste Lyngby",
+     "church": "Lyngby Kirke",
+     "p": "Kathrine Gents",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-03",
+     "t": "11:00",
+     "title": "Gudstjeneste Glesborg Sognehus",
+     "church": "Glesborg sognehus",
+     "p": "Søren Peter Villadsen",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-10",
+     "t": "09:30",
+     "title": "Gudstjeneste Trustrup",
+     "church": "Trustrup Kirke",
+     "p": "Katrhine Gents",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-10",
+     "t": "09:30",
+     "title": "Gudstjeneste Fjellerup",
+     "church": "Fjellerup kirke",
+     "p": "Vibeke Sommer",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-10",
+     "t": "11:00",
+     "title": "Gudstjeneste Ørum",
+     "church": "Ørum Kirke",
+     "p": "Vibeke Sommer",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-10",
+     "t": "11:00",
+     "title": "Ungdomsgudstjeneste Vejlby",
+     "church": "Vejlby kirke",
+     "p": "Maria Behrenthz",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-13",
+     "t": "17:00",
+     "title": "Fyrsaftens gudstjeneste Lyngby",
+     "church": "Lyngby Kirke",
+     "p": "Kathrine Gents",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-17",
+     "t": "09:30",
+     "title": "Gudstjeneste Ørum",
+     "church": "Ørum Kirke",
+     "p": "Anders Ellebæk",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-17",
+     "t": "11:00",
+     "title": "Gudstjeneste Fjellerup",
+     "church": "Fjellerup kirke",
+     "p": "Anders Ellebæk",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-17",
+     "t": "11:00",
+     "title": "Gudstjeneste Ålsø",
+     "church": "Ålsø Kirke",
+     "p": "Maria Behrenthz",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-24",
+     "t": "09:30",
+     "title": "Gudstjeneste Trustrup",
+     "church": "Trustrup Kirke",
+     "p": "Vibeke Sommer",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-24",
+     "t": "09:30",
+     "title": "Gudstjeneste Glesborg Sognehus",
+     "church": "Glesborg sognehus",
+     "p": "Maria Behrenthz",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-24",
+     "t": "11:00",
+     "title": "Gudstjeneste Stenvad",
+     "church": "Stenvad Kirke",
+     "p": "Vibeke Sommer",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-24",
+     "t": "11:00",
+     "title": "Gudstjeneste Hoed",
+     "church": "Hoed Kirke",
+     "p": "Maria Behretnhz",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-31",
+     "t": "09:30",
+     "title": "Gudstjeneste Homå",
+     "church": "Homå Kirke",
+     "p": "Anders Ellebæk",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-31",
+     "t": "11:00",
+     "title": "Gudstjeneste Lyngby",
+     "church": "Lyngby Kirke",
+     "p": "Kathrine Gents",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-31",
+     "t": "11:00",
+     "title": "!Gudstjeneste Fjellerup",
+     "church": "Fjellerup kirke",
+     "p": "Anders Ellebæk",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-31",
+     "t": "19:00",
+     "title": "Kyndelmisse gudstjeneste Ginnerup",
+     "church": "Ginnerup Kirke",
+     "p": "Vibeke sommer",
+     "tel": ""
+    },
+    {
+     "d": "2027-02-03",
+     "t": "17:30",
+     "title": "Børnegudstjeneste Ørum",
+     "church": "Ørum Kirke",
+     "p": "Vibeke Sommer",
+     "tel": ""
+    },
+    {
+     "d": "2027-02-06",
+     "t": "11:00",
+     "title": "Fastelavnsgudstjeneste Trustrup",
+     "church": "Trustrup Kirke",
+     "p": "Kathrine Gents",
+     "tel": ""
+    },
+    {
+     "d": "2027-02-06",
+     "t": "11:00",
+     "title": "Fastelavnsgudstjeneste Vejlby",
+     "church": "Vejlby kirke",
+     "p": "Maria Behrenthz",
+     "tel": ""
+    },
+    {
+     "d": "2027-02-07",
+     "t": "09:30",
+     "title": "Gudstjeneste Fjellerup",
+     "church": "Fjellerup kirke",
+     "p": "Vibeke Sommer",
+     "tel": ""
+    },
+    {
+     "d": "2027-02-07",
+     "t": "11:00",
+     "title": "Gudstjeneste Stenvad",
+     "church": "Stenvad Kirke",
+     "p": "Vibeke Sommer",
+     "tel": ""
+    },
+    {
+     "d": "2027-02-10",
+     "t": "17:00",
+     "title": "Fyraftensgudstjeneste Trustrup",
+     "church": "Trustrup Kirke",
+     "p": "Kathrine Gents",
+     "tel": ""
+    },
+    {
+     "d": "2027-02-14",
+     "t": "09:30",
+     "title": "Gudstjeneste Ørum",
+     "church": "Ørum Kirke",
+     "p": "Anders Ellebæk",
+     "tel": ""
+    },
+    {
+     "d": "2027-02-14",
+     "t": "11:00",
+     "title": "Gudstjeneste Fjellerup",
+     "church": "Fjellerup kirke",
+     "p": "Anders Ellebæk",
+     "tel": ""
+    },
+    {
+     "d": "2027-02-14",
+     "t": "11:00",
+     "title": "Gudstjeneste Hoed",
+     "church": "Hoed Kirke",
+     "p": "Maria Behrenthz",
+     "tel": ""
+    },
+    {
+     "d": "2027-02-21",
+     "t": "09:30",
+     "title": "Gudstjeneste Lyngby",
+     "church": "Lyngby Kirke",
+     "p": "Maria Behrenthz",
+     "tel": ""
+    },
+    {
+     "d": "2027-02-21",
+     "t": "09:30",
+     "title": "Gudstjeneste Glesborg Sognehus",
+     "church": "Glesborg sognehus",
+     "p": "Anders Ellebæk",
+     "tel": ""
+    }
+   ]
   }
  }
 }
