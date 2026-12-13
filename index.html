@@ -61,7 +61,7 @@ function fmt(s){return new Date(s+"T12:00:00").toLocaleDateString("da-DK",{weekd
 function phoneOf(s){return s.tel||PRIESTS[s.p]||(st.user&&st.user.priest===s.p?st.user.tel:"")||(st.user&&st.user.tel)||""}
 function gcal(s){var a=s.d.replace(/-/g,"")+"T"+s.t.replace(":","")+"00";var h=parseInt(s.t)+1;var b=s.d.replace(/-/g,"")+"T"+String(h).padStart(2,"0")+s.t.slice(3)+"00";
 return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(s.title+" – "+s.church)+"&dates="+a+"/"+b+"&ctz=Europe/Copenhagen&details="+encodeURIComponent("Præst: "+s.p)+"&location="+encodeURIComponent(s.church)}
-function smsHref(s,n){var ios=/iPhone|iPad/.test(navigator.userAgent);var pn=st.user.priest||s.p,body="Hej"+(pn?" "+pn:"")+", jeg deltog i gudstjenesten i "+s.church+" "+fmt(s.d)+" med "+n+" voksne. Billede af salmerne kommer her. Mvh "+(st.user?st.user.name:"");
+function smsHref(s,n){var ios=/iPhone|iPad/.test(navigator.userAgent);var pn=st.user.priest||s.p,body="Hej"+(pn?" "+pn:"")+", jeg deltog i gudstjenesten i "+s.church+(s.p?" ved præst "+s.p:"")+" "+fmt(s.d)+" med "+n+" voksne. Billede af salmerne kommer her. Mvh "+(st.user?st.user.name:"");
 return "sms:"+(st.user.tel||phoneOf(s))+(ios?"&":"?")+"body="+encodeURIComponent(body)}
 
 function render(){
