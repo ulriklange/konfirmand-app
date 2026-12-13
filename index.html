@@ -71,7 +71,7 @@ return "sms:"+(st.user.tel||phoneOf(s))+(ios?"&":"?")+"body="+encodeURIComponent
 
 function render(){
 var h="";
-if(!st.user){h=signup()}else if(!auth()){h=loginScreen()}else if(tab==="hjem"){h=home()}else if(tab==="guds"){h=guds()}else{h=status2()}
+if(!st.user||!auth()){h=entry()}else if(tab==="hjem"){h=home()}else if(tab==="guds"){h=guds()}else{h=status2()}
 document.getElementById("app").innerHTML=h;applyBg();applyCard();
 document.querySelector("nav").style.display=st.user&&auth()?"flex":"none";
 document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t===tab)});
@@ -86,7 +86,7 @@ var p1=document.getElementById("pw").value,p2=document.getElementById("pw2").val
 if(p1.length<4){er.textContent="Kodeordet skal være mindst 4 tegn.";return}
 if(p1!==p2){er.textContent="De to kodeord er ikke ens.";return}
 var salt=Math.random().toString(36).slice(2);
-st.user={name:v("n"),date:v("kd"),church:v("kk"),priest:v("pn"),tel:v("pt"),region:v("rg"),goal:parseFloat(v("gl"))||15,salt:salt,pw:await hashPw(p1,salt)};st.in=true;
+if(st.user){var k={bg:st.bg,card:st.card,btn:st.btn};st={att:{},bg:k.bg,card:k.card,btn:k.btn};S=[];st.svc=S}st.user={name:v("n"),date:v("kd"),church:v("kk"),priest:v("pn"),tel:v("pt"),region:v("rg"),goal:parseFloat(v("gl"))||15,salt:salt,pw:await hashPw(p1,salt)};st.in=true;lm=null;
 st.areas=defAreas();if(st.user.region.indexOf("Midtdjurs")!==0){S=[];st.svc=S}save();render();if(st.areas.length)opdater(true)}
 async function setPw(){var er=document.getElementById("er"),p1=document.getElementById("pw").value,p2=document.getElementById("pw2").value;
 if(p1.length<4){er.textContent="Kodeordet skal være mindst 4 tegn.";return}
@@ -94,13 +94,20 @@ if(p1!==p2){er.textContent="De to kodeord er ikke ens.";return}
 var salt=Math.random().toString(36).slice(2);st.user.salt=salt;st.user.pw=await hashPw(p1,salt);st.in=true;save();render()}
 async function doLogin(){var er=document.getElementById("er"),t=document.getElementById("ln1").value.trim().toLowerCase(),full=st.user.name.trim().toLowerCase(),fn=full.split(/\s+/)[0];
 var h=await hashPw(document.getElementById("lp").value,st.user.salt);
-if((t===fn||t===full)&&h===st.user.pw){st.in=true;save();render();if(ar().length)opdater(true)}else{er.textContent="Forkert fornavn eller kodeord."}}
+if((t===fn||t===full)&&h===st.user.pw){lm=null;st.in=true;save();render();if(ar().length)opdater(true)}else{er.textContent="Forkert fornavn eller kodeord."}}
 function doLogout(){st.in=false;lo=false;tab="hjem";save();render()}
 function resetAll(){try{localStorage.removeItem("kp")}catch(e){}location.reload()}
 var lo=false,rs=false,sq="";
 function pwCard(){return '<div class="card"><h2>Opret kodeord</h2><p class="mute" style="margin:0">Så kan du logge ind med dit fornavn og kodeord.</p><label>Kodeord</label><input id="pw" type="password" autocomplete="new-password"><label>Gentag kodeord</label><input id="pw2" type="password" autocomplete="new-password"><button onclick="setPw()">Gem kodeord</button><p class="mute" id="er"></p></div>'}
 function logoutBlock(){if(!st.user.pw)return pwCard();if(lo)return '<div class="card"><p style="margin:0">Er du sikker på, at du vil logge ud?</p><button onclick="doLogout()">Ja, log ud</button><button class="ghost" onclick="lo=false;render()">Annuller</button></div>';return '<button class="ghost" onclick="lo=true;render()">Log ud</button>'}
-function loginScreen(){return '<h1>Log ind</h1><div class="card"><label>Fornavn</label><input id="ln1" autocomplete="username"><label>Kodeord</label><input id="lp" type="password" autocomplete="current-password"><button onclick="doLogin()">Log ind</button><p id="er" class="mute"></p></div>'+backupcard(true)+'<div class="card">'+(rs?'<p style="margin:0">Det sletter din bruger og alle data på denne telefon. Er du sikker?</p><button onclick="resetAll()">Ja, slet alt</button><button class="ghost" onclick="rs=false;render()">Annuller</button>':'<button class="ghost" onclick="rs=true;render()">Glemt kodeord? Start forfra</button>')+'</div>'}
+var lm=null;
+function goNew(){lm="new";render()}
+function goIn(){lm="in";render()}
+function entry(){var m=lm||(st.user?"in":"new"),t='<div style="display:flex;gap:8px;margin-bottom:6px"><button class="'+(m==="in"?"":"ghost")+'" style="flex:1" onclick="goIn()">Log ind</button><button class="'+(m==="new"?"":"ghost")+'" style="flex:1" onclick="goNew()">Opret bruger</button></div>';
+if(m==="in")return t+loginScreen();
+var w=st.user?'<div class="card"><p style="margin:0">Der findes allerede en bruger på denne telefon ('+esc(st.user.name.split(" ")[0])+'). Opretter du en ny, bliver den gamle erstattet.</p></div>':"";
+return t+w+signup()}
+function loginScreen(){if(!st.user)return '<h1>Log ind</h1><div class="card"><p style="margin:0">Der er ingen bruger på denne telefon endnu. Opret en bruger, eller gendan med en sikkerhedskode.</p><button onclick="goNew()">Opret bruger</button></div>'+backupcard(true);return '<h1>Log ind</h1><div class="card"><label>Fornavn</label><input id="ln1" autocomplete="username"><label>Kodeord</label><input id="lp" type="password" autocomplete="current-password"><button onclick="doLogin()">Log ind</button><p id="er" class="mute"></p></div>'+backupcard(true)+'<div class="card">'+(rs?'<p style="margin:0">Det sletter din bruger og alle data på denne telefon. Er du sikker?</p><button onclick="resetAll()">Ja, slet alt</button><button class="ghost" onclick="rs=false;render()">Annuller</button>':'<button class="ghost" onclick="rs=true;render()">Glemt kodeord? Start forfra</button>')+'</div>'}
 function home(){var u=st.user,days=Math.ceil((new Date(u.date+"T12:00:00")-new Date())/864e5);
 var cd=days>0?'<div class="big">'+days+'</div><div class="mute">dage til din konfirmation</div>':(days===0?'<div class="big">I dag!</div>':'<div class="mute">Konfirmationen er afholdt.</div>');
 var tel=u.tel?'<a class="btn ghost" href="tel:'+esc(u.tel)+'">Ring til præst</a>':"";
