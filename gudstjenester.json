@@ -1,57 +1,9 @@
 {
- "opdateret": "2026-12-13",
+ "opdateret": "2026-12-14",
  "omraader": {
   "midtdjurs": {
    "navn": "Midtdjurs",
    "gudstjenester": [
-    {
-     "d": "2026-12-13",
-     "t": "10:00",
-     "title": "Gudstjeneste",
-     "church": "Marie Magdalene Kirke",
-     "p": "Tina Skov Løbner",
-     "tel": "86394043"
-    },
-    {
-     "d": "2026-12-13",
-     "t": "10:00",
-     "title": "Gudstjeneste",
-     "church": "Marie Magdalene Kirke",
-     "p": "Tina Skov Løbner",
-     "tel": "86394043"
-    },
-    {
-     "d": "2026-12-13",
-     "t": "10:30",
-     "title": "Gudstjeneste",
-     "church": "Skarresø Kirke",
-     "p": "Emilie Louise Nielsen",
-     "tel": "40200818"
-    },
-    {
-     "d": "2026-12-13",
-     "t": "10:30",
-     "title": "Gudstjeneste og syng julen ind",
-     "church": "Tøstrup Kirke",
-     "p": "Susanne Munk Hjørlund",
-     "tel": "22974852"
-    },
-    {
-     "d": "2026-12-13",
-     "t": "10:30",
-     "title": "Gudstjeneste",
-     "church": "Skarresø Kirke",
-     "p": "Emilie Louise Nielsen",
-     "tel": "40200818"
-    },
-    {
-     "d": "2026-12-13",
-     "t": "10:30",
-     "title": "Gudstjeneste og syng julen ind",
-     "church": "Tøstrup Kirke",
-     "p": "Susanne Munk Hjørlund",
-     "tel": "22974852"
-    },
     {
      "d": "2026-12-15",
      "t": "09:30",
@@ -174,11 +126,35 @@
     },
     {
      "d": "2026-12-18",
+     "t": "08:30",
+     "title": "Juleafslutning for Marienhoffskolen",
+     "church": "Marie Magdalene Kirke",
+     "p": "Torben Jensen Indskoling kl. 8.45 Mellemskolen kl.…",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-18",
      "t": "10:00",
      "title": "Ældregudstjeneste og juleafslutning",
      "church": "Ringparken, Ndr. Ringvej 9k, Ryomgård",
-     "p": "Tina Skov Løbner Vi hører…",
+     "p": "Tina Skov Løbner Juleafslutning og…",
      "tel": ""
+    },
+    {
+     "d": "2026-12-18",
+     "t": "10:00",
+     "title": "Ældregudstjeneste og juleafslutning",
+     "church": "Ringparken, Ndr. Ringvej 9k, Ryomgård",
+     "p": "Tina Skov Løbner Juleafslutning og…",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-20",
+     "t": "10:30",
+     "title": "Gudstjeneste",
+     "church": "Kolind Kirke",
+     "p": "Emilie Louise Nielsen",
+     "tel": "40200818"
     },
     {
      "d": "2026-12-20",
@@ -240,17 +216,17 @@
      "d": "2026-12-24",
      "t": "13:30",
      "title": "Julegudstjeneste",
-     "church": "Koed Kirke",
-     "p": "Torben Jensen",
-     "tel": "28142806"
+     "church": "Nødager Kirke",
+     "p": "Susanne Munk Hjørlund",
+     "tel": "22974852"
     },
     {
      "d": "2026-12-24",
      "t": "13:30",
      "title": "Julegudstjeneste",
-     "church": "Nødager Kirke",
-     "p": "Susanne Munk Hjørlund",
-     "tel": "22974852"
+     "church": "Koed Kirke",
+     "p": "Torben Jensen",
+     "tel": "28142806"
     },
     {
      "d": "2026-12-24",
@@ -328,9 +304,9 @@
      "d": "2026-12-25",
      "t": "10:30",
      "title": "Gudstjeneste",
-     "church": "Tøstrup Kirke",
-     "p": "Susanne Munk Hjørlund",
-     "tel": "22974852"
+     "church": "Ebdrup Kirke",
+     "p": "Emilie Louise Nielsen",
+     "tel": "40200818"
     },
     {
      "d": "2026-12-25",
@@ -385,14 +361,6 @@
   "syddjurs": {
    "navn": "Syddjurs Provsti",
    "gudstjenester": [
-    {
-     "d": "2026-12-13",
-     "t": "14:00",
-     "title": "Gudstjeneste",
-     "church": "Hornslet Kirke",
-     "p": "Andreas Skovbo Meng",
-     "tel": ""
-    },
     {
      "d": "2026-12-20",
      "t": "10:30",
@@ -575,38 +543,6 @@
    "navn": "Norddjurs Midt",
    "gudstjenester": [
     {
-     "d": "2026-12-13",
-     "t": "11:00",
-     "title": "3. Advent - Gudtjeneste Fjellerup med mini konfirmander",
-     "church": "Fjellerup kirke",
-     "p": "Vibeke Høggaard Sommer",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-13",
-     "t": "11:00",
-     "title": "3. Advent - Gudstjeneste Ålsø",
-     "church": "Ålsø Kirke",
-     "p": "Inger Lise Gram",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-13",
-     "t": "11:00",
-     "title": "3. Advent - Lucia, de 9 læsninger og fællesspisning Trustrup",
-     "church": "Trustrup Kirke",
-     "p": "Kathrine Gents",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-13",
-     "t": "14:00",
-     "title": "3. Advent - Gudstjeneste med Lucia Stenvad",
-     "church": "Stenvad Kirke",
-     "p": "Vibeke Høggaard Sommer",
-     "tel": ""
-    },
-    {
      "d": "2026-12-16",
      "t": "19:00",
      "title": "De 9 læsninger m. koret \"Courage\"",
@@ -673,14 +609,6 @@
     {
      "d": "2026-12-24",
      "t": "13:00",
-     "title": "Juleaftensgudstjeneste Trustrup",
-     "church": "Trustrup Kirke",
-     "p": "Kathrine Gents",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-24",
-     "t": "13:00",
      "title": "Juleaftensgudstjeneste Stenvad",
      "church": "Stenvad Kirke",
      "p": "Vibeke Høggaard Sommer",
@@ -729,6 +657,14 @@
     {
      "d": "2026-12-24",
      "t": "16:00",
+     "title": "Juleaftensgudstjeneste Lyngby",
+     "church": "Lyngby Kirke",
+     "p": "Kathrine Gents",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-24",
+     "t": "16:00",
      "title": "Juleaftensgudstjeneste Ålsø",
      "church": "Ålsø Kirke",
      "p": "Maria Behrenthz",
@@ -756,14 +692,6 @@
      "title": "!2. Juledagsgudstjeneste Trustrup",
      "church": "Trustrup Kirke",
      "p": "Kathrine Gents",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-26",
-     "t": "11:00",
-     "title": "2. Juledagsgudstjeneste Ørum",
-     "church": "Ørum Kirke",
-     "p": "Vibeke Høggaard Sommer",
      "tel": ""
     },
     {
@@ -808,6 +736,14 @@
     },
     {
      "d": "2027-01-03",
+     "t": "09:30",
+     "title": "Gudstjeneste Ålsø",
+     "church": "Ålsø Kirke",
+     "p": "Søren Peter Villadsen",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-03",
      "t": "11:00",
      "title": "Gudstjeneste Lyngby",
      "church": "Lyngby Kirke",
@@ -825,17 +761,17 @@
     {
      "d": "2027-01-10",
      "t": "09:30",
-     "title": "Gudstjeneste Trustrup",
-     "church": "Trustrup Kirke",
-     "p": "Katrhine Gents",
+     "title": "Gudstjeneste Fjellerup",
+     "church": "Fjellerup kirke",
+     "p": "Vibeke Sommer",
      "tel": ""
     },
     {
      "d": "2027-01-10",
      "t": "09:30",
-     "title": "Gudstjeneste Fjellerup",
-     "church": "Fjellerup kirke",
-     "p": "Vibeke Sommer",
+     "title": "Gudstjeneste Trustrup",
+     "church": "Trustrup Kirke",
+     "p": "Katrhine Gents",
      "tel": ""
     },
     {
@@ -905,17 +841,17 @@
     {
      "d": "2027-01-24",
      "t": "11:00",
-     "title": "Gudstjeneste Stenvad",
-     "church": "Stenvad Kirke",
-     "p": "Vibeke Sommer",
+     "title": "Gudstjeneste Hoed",
+     "church": "Hoed Kirke",
+     "p": "Maria Behretnhz",
      "tel": ""
     },
     {
      "d": "2027-01-24",
      "t": "11:00",
-     "title": "Gudstjeneste Hoed",
-     "church": "Hoed Kirke",
-     "p": "Maria Behretnhz",
+     "title": "Gudstjeneste Stenvad",
+     "church": "Stenvad Kirke",
+     "p": "Vibeke Sommer",
      "tel": ""
     },
     {
@@ -1032,10 +968,34 @@
     },
     {
      "d": "2027-02-21",
-     "t": "09:30",
-     "title": "Gudstjeneste Glesborg Sognehus",
-     "church": "Glesborg sognehus",
+     "t": "11:00",
+     "title": "Gudstjeneste Stenvad",
+     "church": "Stenvad Kirke",
      "p": "Anders Ellebæk",
+     "tel": ""
+    },
+    {
+     "d": "2027-02-21",
+     "t": "11:00",
+     "title": "Gudstjeneste Ålsø",
+     "church": "Ålsø Kirke",
+     "p": "Maria Behrenthz",
+     "tel": ""
+    },
+    {
+     "d": "2027-02-28",
+     "t": "09:30",
+     "title": "Gudstjeneste Ørum",
+     "church": "Ørum Kirke",
+     "p": "Vibeke Sommer",
+     "tel": ""
+    },
+    {
+     "d": "2027-02-28",
+     "t": "09:30",
+     "title": "Gudstjeneste Homå",
+     "church": "Homå Kirke",
+     "p": "Kathrine Gents",
      "tel": ""
     }
    ]
