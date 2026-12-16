@@ -1,74 +1,10 @@
 {
- "opdateret": "2026-12-15",
+ "opdateret": "2026-12-16",
  "omraader": {
   "midtdjurs": {
    "navn": "Midtdjurs",
    "gudstjenester": [
     {
-     "d": "2026-12-15",
-     "t": "09:30",
-     "title": "Snart-jul-gudstjeneste for Pindstrup børnehus og dagplejere",
-     "church": "Pindstrup Kirke",
-     "p": "Torben Jensen",
-     "tel": "28142806"
-    },
-    {
-     "d": "2026-12-15",
-     "t": "09:30",
-     "title": "Snart-jul-gudstjeneste for Pindstrup børnehus og dagplejere",
-     "church": "Pindstrup Kirke",
-     "p": "Torben Jensen",
-     "tel": "28142806"
-    },
-    {
-     "d": "2026-12-16",
-     "t": "09:00",
-     "title": "Snart-jul-gudstjeneste for Realskolens indskoling",
-     "church": "Marie Magdalene Kirke",
-     "p": "Torben Jensen",
-     "tel": "28142806"
-    },
-    {
-     "d": "2026-12-16",
-     "t": "09:00",
-     "title": "Juleafslutning for Dagplejerne",
-     "church": "Nimtofte Kirke",
-     "p": "Susanne Munk Hjørlund",
-     "tel": "22974852"
-    },
-    {
-     "d": "2026-12-16",
-     "t": "09:00",
-     "title": "Snart-jul-gudstjeneste for Realskolens indskoling",
-     "church": "Marie Magdalene Kirke",
-     "p": "Torben Jensen",
-     "tel": "28142806"
-    },
-    {
-     "d": "2026-12-16",
-     "t": "09:00",
-     "title": "Juleafslutning for Dagplejerne",
-     "church": "Nimtofte Kirke",
-     "p": "Susanne Munk Hjørlund",
-     "tel": "22974852"
-    },
-    {
-     "d": "2026-12-16",
-     "t": "10:00",
-     "title": "Juleafslutning for Børnehuset",
-     "church": "Nimtofte Kirke",
-     "p": "Susanne Munk Hjørlund",
-     "tel": "22974852"
-    },
-    {
-     "d": "2026-12-16",
-     "t": "10:00",
-     "title": "Juleafslutning for Børnehuset",
-     "church": "Nimtofte Kirke",
-     "p": "Susanne Munk Hjørlund",
-     "tel": "22974852"
-    },
-    {
      "d": "2026-12-17",
      "t": "08:15",
      "title": "Juleafslutning for Midtdjurs Friskole",
@@ -171,6 +107,22 @@
      "church": "Kolind Kirke",
      "p": "Emilie Louise Nielsen",
      "tel": "40200818"
+    },
+    {
+     "d": "2026-12-20",
+     "t": "10:30",
+     "title": "Gudstjeneste",
+     "church": "Nimtofte Kirke",
+     "p": "Susanne Munk Hjørlund",
+     "tel": "22974852"
+    },
+    {
+     "d": "2026-12-20",
+     "t": "19:00",
+     "title": "Gudstjeneste",
+     "church": "Marie Magdalene Kirke",
+     "p": "Torben Jensen Denne aften er det 4. søndag i advent,…",
+     "tel": ""
     },
     {
      "d": "2026-12-20",
@@ -185,8 +137,24 @@
      "t": "10:30",
      "title": "Julegudstjeneste",
      "church": "Frejasvænge, Bugtrupvej 39, 8560 Kolind",
-     "p": "Susanne Munk Hjørlund",
-     "tel": "22974852"
+     "p": "Emilie Nielsen",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-23",
+     "t": "10:30",
+     "title": "Julegudstjeneste",
+     "church": "Frejasvænge, Bugtrupvej 39, 8560 Kolind",
+     "p": "Emilie Nielsen",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-23",
+     "t": "16:00",
+     "title": "Julegudstjeneste",
+     "church": "Marie Magdalene Kirke",
+     "p": "Torben Jensen Vi fejrer igen forskudt juleaften. Det…",
+     "tel": ""
     },
     {
      "d": "2026-12-23",
@@ -199,7 +167,7 @@
     {
      "d": "2026-12-24",
      "t": "09:00",
-     "title": "Familiegudstjeneste",
+     "title": "Familiegudstjeneste Kolind Kirke",
      "church": "Kolind Kirke",
      "p": "Emilie Louise Nielsen",
      "tel": "40200818"
@@ -231,7 +199,7 @@
     {
      "d": "2026-12-24",
      "t": "14:00",
-     "title": "Julegudstjeneste",
+     "title": "Julegudstjeneste Ebdrup Kirke",
      "church": "Ebdrup Kirke",
      "p": "Emilie Louise Nielsen",
      "tel": "40200818"
@@ -255,7 +223,7 @@
     {
      "d": "2026-12-24",
      "t": "15:00",
-     "title": "Julegudstjeneste",
+     "title": "Julegudstjeneste Skarresø Kirke",
      "church": "Skarresø Kirke",
      "p": "Emilie Louise Nielsen",
      "tel": "40200818"
@@ -272,17 +240,17 @@
      "d": "2026-12-24",
      "t": "16:00",
      "title": "Julegudstjeneste",
-     "church": "Kolind Kirke",
-     "p": "Emilie Louise Nielsen",
-     "tel": "40200818"
+     "church": "Marie Magdalene Kirke",
+     "p": "Tina Skov Løbner",
+     "tel": "86394043"
     },
     {
      "d": "2026-12-24",
      "t": "16:00",
-     "title": "Julegudstjeneste",
-     "church": "Marie Magdalene Kirke",
-     "p": "Tina Skov Løbner",
-     "tel": "86394043"
+     "title": "Julegudstjeneste Kolind Kirke",
+     "church": "Kolind Kirke",
+     "p": "Emilie Louise Nielsen",
+     "tel": "40200818"
     },
     {
      "d": "2026-12-25",
@@ -691,7 +659,15 @@
      "t": "11:00",
      "title": "1. Juledagsgudstjeneste Ålsø",
      "church": "Ålsø Kirke",
-     "p": "Maria Behrenthz",
+     "p": "Kathrine Gent",
+     "tel": ""
+    },
+    {
+     "d": "2026-12-26",
+     "t": "11:00",
+     "title": "2. Juledagsgudstjeneste Ørum",
+     "church": "Ørum Kirke",
+     "p": "Vibeke Høggaard Sommer",
      "tel": ""
     },
     {
@@ -699,7 +675,7 @@
      "t": "11:00",
      "title": "!2. Juledagsgudstjeneste Trustrup",
      "church": "Trustrup Kirke",
-     "p": "Kathrine Gents",
+     "p": "Maria Behrenthz",
      "tel": ""
     },
     {
