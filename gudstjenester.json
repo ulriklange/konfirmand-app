@@ -1,42 +1,10 @@
 {
- "opdateret": "2026-12-17",
+ "opdateret": "2026-12-18",
  "omraader": {
   "midtdjurs": {
    "navn": "Midtdjurs",
    "gudstjenester": [
     {
-     "d": "2026-12-17",
-     "t": "10:30",
-     "title": "Julegudstjeneste for Bo- & aktivitetscentret",
-     "church": "Marie Magdalene Kirke",
-     "p": "Torben Jensen",
-     "tel": "28142806"
-    },
-    {
-     "d": "2026-12-17",
-     "t": "10:30",
-     "title": "Julegudstjeneste for Bo- & aktivitetscentret",
-     "church": "Marie Magdalene Kirke",
-     "p": "Torben Jensen",
-     "tel": "28142806"
-    },
-    {
-     "d": "2026-12-18",
-     "t": "08:30",
-     "title": "Juleafslutning for Marienhoffskolen",
-     "church": "Marie Magdalene Kirke",
-     "p": "Torben Jensen Indskoling kl. 8.45 Mellemskolen kl.…",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-18",
-     "t": "08:30",
-     "title": "Juleafslutning for Marienhoffskolen",
-     "church": "Marie Magdalene Kirke",
-     "p": "Torben Jensen Indskoling kl. 8.45 Mellemskolen kl.…",
-     "tel": ""
-    },
-    {
      "d": "2026-12-18",
      "t": "10:00",
      "title": "Ældregudstjeneste og juleafslutning",
@@ -163,6 +131,14 @@
      "church": "OBS: Det er kl. 11.00 i Pindstrup Kirke",
      "p": "Tina Skov Løbner Hende Maria dér -…",
      "tel": ""
+    },
+    {
+     "d": "2026-12-24",
+     "t": "13:30",
+     "title": "Julegudstjeneste",
+     "church": "Koed Kirke",
+     "p": "Torben Jensen",
+     "tel": "28142806"
     },
     {
      "d": "2026-12-24",
@@ -179,6 +155,14 @@
      "church": "Koed Kirke",
      "p": "Torben Jensen",
      "tel": "28142806"
+    },
+    {
+     "d": "2026-12-24",
+     "t": "13:30",
+     "title": "Julegudstjeneste",
+     "church": "Nødager Kirke",
+     "p": "Susanne Munk Hjørlund",
+     "tel": "22974852"
     },
     {
      "d": "2026-12-24",
@@ -223,18 +207,18 @@
     {
      "d": "2026-12-24",
      "t": "16:00",
-     "title": "Julegudstjeneste Kolind Kirke",
-     "church": "Kolind Kirke",
-     "p": "Emilie Louise Nielsen",
-     "tel": "40200818"
-    },
-    {
-     "d": "2026-12-24",
-     "t": "16:00",
      "title": "Julegudstjeneste",
      "church": "Marie Magdalene Kirke",
      "p": "Tina Skov Løbner",
      "tel": "86394043"
+    },
+    {
+     "d": "2026-12-24",
+     "t": "16:00",
+     "title": "Julegudstjeneste Kolind Kirke",
+     "church": "Kolind Kirke",
+     "p": "Emilie Louise Nielsen",
+     "tel": "40200818"
     },
     {
      "d": "2026-12-25",
@@ -507,7 +491,7 @@
      "t": "11:00",
      "title": "4. Advent - Gudstjeneste Lyngby",
      "church": "Lyngby Kirke",
-     "p": "Vibeke Høggaard Sommer",
+     "p": "Kathrine Gents",
      "tel": ""
     },
     {
@@ -615,6 +599,14 @@
      "tel": ""
     },
     {
+     "d": "2026-12-24",
+     "t": "16:00",
+     "title": "Juleaftensgudstjeneste Lyngby",
+     "church": "Lyngby Kirke",
+     "p": "Kathrine Gents",
+     "tel": ""
+    },
+    {
      "d": "2026-12-25",
      "t": "09:30",
      "title": "1. juledagsgudstjeneste Stenvad",
@@ -688,14 +680,6 @@
     },
     {
      "d": "2027-01-03",
-     "t": "09:30",
-     "title": "Gudstjeneste Stenvad",
-     "church": "Stenvad Kirke",
-     "p": "Kathrine Gents",
-     "tel": ""
-    },
-    {
-     "d": "2027-01-03",
      "t": "11:00",
      "title": "Gudstjeneste Lyngby",
      "church": "Lyngby Kirke",
@@ -755,14 +739,6 @@
      "t": "09:30",
      "title": "Gudstjeneste Ørum",
      "church": "Ørum Kirke",
-     "p": "Anders Ellebæk",
-     "tel": ""
-    },
-    {
-     "d": "2027-01-17",
-     "t": "11:00",
-     "title": "Gudstjeneste Fjellerup",
-     "church": "Fjellerup kirke",
      "p": "Anders Ellebæk",
      "tel": ""
     },
