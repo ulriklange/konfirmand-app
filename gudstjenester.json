@@ -1,25 +1,9 @@
 {
- "opdateret": "2026-12-22",
+ "opdateret": "2026-12-23",
  "omraader": {
   "midtdjurs": {
    "navn": "Midtdjurs",
    "gudstjenester": [
-    {
-     "d": "2026-12-23",
-     "t": "10:30",
-     "title": "Julegudstjeneste",
-     "church": "Frejasvænge, Bugtrupvej 39, 8560 Kolind",
-     "p": "Emilie Nielsen",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-23",
-     "t": "10:30",
-     "title": "Julegudstjeneste",
-     "church": "Frejasvænge, Bugtrupvej 39, 8560 Kolind",
-     "p": "Emilie Nielsen",
-     "tel": ""
-    },
     {
      "d": "2026-12-23",
      "t": "16:00",
@@ -174,11 +158,11 @@
     },
     {
      "d": "2026-12-24",
-     "t": "16:00",
-     "title": "Julegudstjeneste Kolind Kirke",
-     "church": "Kolind Kirke",
-     "p": "Emilie Louise Nielsen",
-     "tel": "40200818"
+     "t": "15:30",
+     "title": "Julegudstjeneste",
+     "church": "Nimtofte Kirke",
+     "p": "Susanne Munk Hjørlund",
+     "tel": "22974852"
     },
     {
      "d": "2026-12-24",
@@ -187,6 +171,14 @@
      "church": "Marie Magdalene Kirke",
      "p": "Tina Skov Løbner",
      "tel": "86394043"
+    },
+    {
+     "d": "2026-12-24",
+     "t": "16:00",
+     "title": "Julegudstjeneste Kolind Kirke",
+     "church": "Kolind Kirke",
+     "p": "Emilie Louise Nielsen",
+     "tel": "40200818"
     },
     {
      "d": "2026-12-25",
@@ -200,17 +192,17 @@
      "d": "2026-12-25",
      "t": "10:30",
      "title": "Gudstjeneste",
-     "church": "Ebdrup Kirke",
-     "p": "Emilie Louise Nielsen",
-     "tel": "40200818"
+     "church": "Tøstrup Kirke",
+     "p": "Susanne Munk Hjørlund",
+     "tel": "22974852"
     },
     {
      "d": "2026-12-25",
      "t": "10:30",
      "title": "Gudstjeneste",
-     "church": "Tøstrup Kirke",
-     "p": "Susanne Munk Hjørlund",
-     "tel": "22974852"
+     "church": "Ebdrup Kirke",
+     "p": "Emilie Louise Nielsen",
+     "tel": "40200818"
     },
     {
      "d": "2026-12-25",
@@ -457,17 +449,17 @@
     {
      "d": "2026-12-24",
      "t": "13:00",
-     "title": "Juleaftensgudstjeneste Trustrup",
-     "church": "Trustrup Kirke",
-     "p": "Kathrine Gents",
+     "title": "Juleaftensgudstjeneste Fjellerup",
+     "church": "Fjellerup kirke",
+     "p": "Inger Lise Gram",
      "tel": ""
     },
     {
      "d": "2026-12-24",
      "t": "13:00",
-     "title": "Juleaftensgudstjeneste Stenvad",
-     "church": "Stenvad Kirke",
-     "p": "Vibeke Høggaard Sommer",
+     "title": "Juleaftensgudstjeneste Trustrup",
+     "church": "Trustrup Kirke",
+     "p": "Kathrine Gents",
      "tel": ""
     },
     {
@@ -481,9 +473,9 @@
     {
      "d": "2026-12-24",
      "t": "13:00",
-     "title": "Juleaftensgudstjeneste Fjellerup",
-     "church": "Fjellerup kirke",
-     "p": "Inger Lise Gram",
+     "title": "Juleaftensgudstjeneste Stenvad",
+     "church": "Stenvad Kirke",
+     "p": "Vibeke Høggaard Sommer",
      "tel": ""
     },
     {
@@ -708,14 +700,6 @@
      "title": "Gudstjeneste Glesborg Sognehus",
      "church": "Glesborg sognehus",
      "p": "Maria Behrenthz",
-     "tel": ""
-    },
-    {
-     "d": "2027-01-24",
-     "t": "11:00",
-     "title": "Gudstjeneste Stenvad",
-     "church": "Stenvad Kirke",
-     "p": "Vibeke Sommer",
      "tel": ""
     },
     {
