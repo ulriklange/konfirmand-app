@@ -1,5 +1,5 @@
 {
- "opdateret": "2026-12-24",
+ "opdateret": "2026-12-25",
  "omraader": {
   "midtdjurs": {
    "navn": "Midtdjurs",
@@ -234,46 +234,6 @@
    "navn": "Syddjurs Provsti",
    "gudstjenester": [
     {
-     "d": "2026-12-24",
-     "t": "10:30",
-     "title": "Familiejulegudstjeneste",
-     "church": "Hornslet Kirke",
-     "p": "Lene Marie Kallesen Hauge",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-24",
-     "t": "12:00",
-     "title": "Julegudstjeneste",
-     "church": "Hornslet Kirke",
-     "p": "Lene Marie Kallesen Hauge",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-24",
-     "t": "13:00",
-     "title": "Julegudstjeneste",
-     "church": "Hornslet Kirke",
-     "p": "Lene Marie Kallesen Hauge",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-24",
-     "t": "14:00",
-     "title": "Julegudstjeneste",
-     "church": "Hornslet Kirke",
-     "p": "Andreas Skovbo Meng",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-24",
-     "t": "15:00",
-     "title": "Julegudstjeneste",
-     "church": "Hornslet Kirke",
-     "p": "Andreas Skovbo Meng",
-     "tel": ""
-    },
-    {
      "d": "2026-12-25",
      "t": "10:30",
      "title": "Juledag",
@@ -399,110 +359,6 @@
    "navn": "Norddjurs Midt",
    "gudstjenester": [
     {
-     "d": "2026-12-24",
-     "t": "11:30",
-     "title": "Juleaftensgudstjeneste Ørum",
-     "church": "Ørum Kirke",
-     "p": "Vibeke Høggaard Sommer",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-24",
-     "t": "13:00",
-     "title": "Juleaftensgudstjeneste Fjellerup",
-     "church": "Fjellerup kirke",
-     "p": "Inger Lise Gram",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-24",
-     "t": "13:00",
-     "title": "Juleaftensgudstjeneste Trustrup",
-     "church": "Trustrup Kirke",
-     "p": "Kathrine Gents",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-24",
-     "t": "13:00",
-     "title": "Juleaftensgudstjeneste Stenvad",
-     "church": "Stenvad Kirke",
-     "p": "Vibeke Høggaard Sommer",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-24",
-     "t": "13:00",
-     "title": "Juleaftensgudstjeneste Hoed",
-     "church": "Hoed Kirke",
-     "p": "Maria Behrenthz",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-24",
-     "t": "14:30",
-     "title": "Juleaftensgudstjeneste Fjellerup",
-     "church": "Fjellerup kirke",
-     "p": "Inger Lise Gram",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-24",
-     "t": "14:30",
-     "title": "Juleaftensgudstjeneste Albøge",
-     "church": "Albøge Kirke",
-     "p": "Kathrine Gents",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-24",
-     "t": "14:30",
-     "title": "Juleaftensgudstjeneste Ginnerup",
-     "church": "Ginnerup Kirke",
-     "p": "Vibeke Høggaard Sommer",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-24",
-     "t": "14:30",
-     "title": "Juleaftensgudstjeneste Homå",
-     "church": "Homå Kirke",
-     "p": "Maria Behrenthz",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-24",
-     "t": "16:00",
-     "title": "Juleaftensgudstjeneste Ålsø",
-     "church": "Ålsø Kirke",
-     "p": "Maria Behrenthz",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-24",
-     "t": "16:00",
-     "title": "Juleaftensgudstjeneste Lyngby",
-     "church": "Lyngby Kirke",
-     "p": "Kathrine Gents",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-25",
-     "t": "09:30",
-     "title": "1. juledagsgudstjeneste Stenvad",
-     "church": "Stenvad Kirke",
-     "p": "Kathrine Gents",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-25",
-     "t": "11:00",
-     "title": "1. Juledagsgudstjeneste Ålsø",
-     "church": "Ålsø Kirke",
-     "p": "Kathrine Gent",
-     "tel": ""
-    },
-    {
      "d": "2026-12-26",
      "t": "11:00",
      "title": "!2. Juledagsgudstjeneste Trustrup",
@@ -556,6 +412,14 @@
      "title": "Gudstjeneste Stenvad",
      "church": "Stenvad Kirke",
      "p": "Kathrine Gents",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-03",
+     "t": "09:30",
+     "title": "Gudstjeneste Ålsø",
+     "church": "Ålsø Kirke",
+     "p": "Søren Peter Villadsen",
      "tel": ""
     },
     {
@@ -809,17 +673,17 @@
     {
      "d": "2027-02-28",
      "t": "09:30",
-     "title": "Gudstjeneste Ørum",
-     "church": "Ørum Kirke",
-     "p": "Vibeke Sommer",
+     "title": "Gudstjeneste Homå",
+     "church": "Homå Kirke",
+     "p": "Kathrine Gents",
      "tel": ""
     },
     {
      "d": "2027-02-28",
      "t": "09:30",
-     "title": "Gudstjeneste Homå",
-     "church": "Homå Kirke",
-     "p": "Kathrine Gents",
+     "title": "Gudstjeneste Ørum",
+     "church": "Ørum Kirke",
+     "p": "Vibeke Sommer",
      "tel": ""
     },
     {
@@ -868,6 +732,110 @@
      "title": "Gudstjeneste Fjellerup",
      "church": "Fjellerup kirke",
      "p": "Anders Ellebæk",
+     "tel": ""
+    },
+    {
+     "d": "2027-03-14",
+     "t": "09:30",
+     "title": "Gudstjeneste Glesborg Sognehus",
+     "church": "Glesborg sognehus",
+     "p": "Vibeke Sommer",
+     "tel": ""
+    },
+    {
+     "d": "2027-03-14",
+     "t": "09:30",
+     "title": "Gudstjeneste Hoed",
+     "church": "Hoed Kirke",
+     "p": "Kathrine Gents",
+     "tel": ""
+    },
+    {
+     "d": "2027-03-14",
+     "t": "11:00",
+     "title": "Gudstjeneste Trustrup",
+     "church": "Trustrup Kirke",
+     "p": "Kathrine Gents",
+     "tel": ""
+    },
+    {
+     "d": "2027-03-14",
+     "t": "19:00",
+     "title": "Optakt til påske Stenvad",
+     "church": "Stenvad Kirke",
+     "p": "Vibeke Sommer",
+     "tel": ""
+    },
+    {
+     "d": "2027-03-21",
+     "t": "09:30",
+     "title": "Gudstjeneste Lyngby - Palmesøndag",
+     "church": "Lyngby Kirke",
+     "p": "Vibeke Sommer",
+     "tel": ""
+    },
+    {
+     "d": "2027-03-21",
+     "t": "11:00",
+     "title": "Gudstjeneste Ginnerup - Palmesøndag",
+     "church": "Ginnerup Kirke",
+     "p": "Vibeke Sommer",
+     "tel": ""
+    },
+    {
+     "d": "2027-03-21",
+     "t": "14:00",
+     "title": "Gudstjeneste Fjellerup - Palmesøndag",
+     "church": "Fjellerup kirke",
+     "p": "Anders Ellebæk",
+     "tel": ""
+    },
+    {
+     "d": "2027-03-21",
+     "t": "17:00",
+     "title": "Gudstjeneste Ålsø - Palmesøndag",
+     "church": "Ålsø Kirke",
+     "p": "Anders Ellebæk",
+     "tel": ""
+    },
+    {
+     "d": "2027-03-25",
+     "t": "11:00",
+     "title": "Gudstjeneste Trustrup - Skærtorsdag",
+     "church": "Trustrup Kirke",
+     "p": "Kathrine Gents",
+     "tel": ""
+    },
+    {
+     "d": "2027-03-25",
+     "t": "17:00",
+     "title": "Familie gudstjeneste Hoed - Skærtorsdag",
+     "church": "Hoed Kirke",
+     "p": "Maria Behrenthz",
+     "tel": ""
+    },
+    {
+     "d": "2027-03-25",
+     "t": "18:00",
+     "title": "Bespisningsgudstjeneste Ørum - Skærtorsdag",
+     "church": "Ørum Kirke",
+     "p": "Vibeke Sommer",
+     "tel": ""
+    },
+    {
+     "d": "2027-03-25",
+     "t": "19:00",
+     "title": "Gudstjeneste Fjellerup - Skærtorsdag",
+     "church": "Fjellerup kirke",
+     "p": "Anders Ellebæk",
+     "tel": ""
+    },
+    {
+     "d": "2027-03-26",
+     "t": "09:30",
+     "title": "Gudstjeneste Stenvad - Langfredag",
+     "church": "Stenvad Kirke",
+     "p": "Kathrine Gents",
      "tel": ""
     }
    ]
