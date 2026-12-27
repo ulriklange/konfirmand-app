@@ -1,5 +1,5 @@
 {
- "opdateret": "2026-12-26",
+ "opdateret": "2026-12-27",
  "omraader": {
   "midtdjurs": {
    "navn": "Midtdjurs",
@@ -73,14 +73,6 @@
   "syddjurs": {
    "navn": "Syddjurs Provsti",
    "gudstjenester": [
-    {
-     "d": "2026-12-26",
-     "t": "10:30",
-     "title": "2. juledag",
-     "church": "Hornslet Kirke",
-     "p": "Andreas Skovbo Meng",
-     "tel": ""
-    },
     {
      "d": "2026-12-27",
      "t": "10:30",
@@ -191,22 +183,6 @@
    "navn": "Norddjurs Midt",
    "gudstjenester": [
     {
-     "d": "2026-12-26",
-     "t": "11:00",
-     "title": "!2. Juledagsgudstjeneste Trustrup",
-     "church": "Trustrup Kirke",
-     "p": "Maria Behrenthz",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-26",
-     "t": "11:00",
-     "title": "2. Juledagsgudstjeneste Ørum",
-     "church": "Ørum Kirke",
-     "p": "Vibeke Høggaard Sommer",
-     "tel": ""
-    },
-    {
      "d": "2026-12-31",
      "t": "11:00",
      "title": "Nytårsgudstjeneste Fjellerup",
@@ -241,17 +217,17 @@
     {
      "d": "2027-01-03",
      "t": "09:30",
-     "title": "Gudstjeneste Stenvad",
-     "church": "Stenvad Kirke",
-     "p": "Kathrine Gents",
+     "title": "Gudstjeneste Ålsø",
+     "church": "Ålsø Kirke",
+     "p": "Søren Peter Villadsen",
      "tel": ""
     },
     {
      "d": "2027-01-03",
      "t": "09:30",
-     "title": "Gudstjeneste Ålsø",
-     "church": "Ålsø Kirke",
-     "p": "Søren Peter Villadsen",
+     "title": "Gudstjeneste Stenvad",
+     "church": "Stenvad Kirke",
+     "p": "Kathrine Gents",
      "tel": ""
     },
     {
@@ -521,17 +497,17 @@
     {
      "d": "2027-02-28",
      "t": "11:00",
-     "title": "Gudstjeneste Trustrup",
-     "church": "Trustrup Kirke",
-     "p": "Kathrine Gents",
+     "title": "Gudstjeneste Glesborg Sognehus",
+     "church": "Glesborg sognehus",
+     "p": "Vibeke Sommer",
      "tel": ""
     },
     {
      "d": "2027-02-28",
      "t": "11:00",
-     "title": "Gudstjeneste Glesborg Sognehus",
-     "church": "Glesborg sognehus",
-     "p": "Vibeke Sommer",
+     "title": "Gudstjeneste Trustrup",
+     "church": "Trustrup Kirke",
+     "p": "Kathrine Gents",
      "tel": ""
     },
     {
@@ -667,6 +643,22 @@
      "t": "09:30",
      "title": "Gudstjeneste Stenvad - Langfredag",
      "church": "Stenvad Kirke",
+     "p": "Kathrine Gents",
+     "tel": ""
+    },
+    {
+     "d": "2027-03-26",
+     "t": "09:30",
+     "title": "Gudstjeneste Glesborg Sognehus - Langfredag",
+     "church": "Glesborg Kirke",
+     "p": "Maria Behrenthz",
+     "tel": ""
+    },
+    {
+     "d": "2027-03-26",
+     "t": "11:00",
+     "title": "Gudstjeneste Lyngby - Langfredag",
+     "church": "Lyngby Kirke",
      "p": "Kathrine Gents",
      "tel": ""
     }
