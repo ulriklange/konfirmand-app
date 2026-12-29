@@ -1,5 +1,5 @@
 {
- "opdateret": "2026-12-28",
+ "opdateret": "2026-12-29",
  "omraader": {
   "midtdjurs": {
    "navn": "Midtdjurs",
@@ -257,9 +257,9 @@
     {
      "d": "2027-01-17",
      "t": "11:00",
-     "title": "Gudstjeneste Fjellerup",
-     "church": "Fjellerup kirke",
-     "p": "Anders Ellebæk",
+     "title": "Gudstjeneste Ålsø",
+     "church": "Ålsø Kirke",
+     "p": "Maria Behrenthz",
      "tel": ""
     },
     {
@@ -443,14 +443,6 @@
      "t": "09:30",
      "title": "Gudstjeneste Homå",
      "church": "Homå Kirke",
-     "p": "Kathrine Gents",
-     "tel": ""
-    },
-    {
-     "d": "2027-02-28",
-     "t": "11:00",
-     "title": "Gudstjeneste Trustrup",
-     "church": "Trustrup Kirke",
      "p": "Kathrine Gents",
      "tel": ""
     },
