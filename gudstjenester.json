@@ -1,5 +1,5 @@
 {
- "opdateret": "2026-12-30",
+ "opdateret": "2026-12-31",
  "omraader": {
   "midtdjurs": {
    "navn": "Midtdjurs",
@@ -144,22 +144,6 @@
    "gudstjenester": [
     {
      "d": "2026-12-31",
-     "t": "11:00",
-     "title": "Nytårsgudstjeneste Fjellerup",
-     "church": "Fjellerup kirke",
-     "p": "Kathrine Gents",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-31",
-     "t": "11:00",
-     "title": "Nytårsgudstjeneste Ørum",
-     "church": "Ørum Kirke",
-     "p": "Vibeke Høggaard Sommer",
-     "tel": ""
-    },
-    {
-     "d": "2026-12-31",
      "t": "13:00",
      "title": "Nytårsgudstjeneste Lyngby",
      "church": "Lyngby Kirke",
@@ -177,17 +161,17 @@
     {
      "d": "2027-01-03",
      "t": "09:30",
-     "title": "Gudstjeneste Ålsø",
-     "church": "Ålsø Kirke",
-     "p": "Søren Peter Villadsen",
+     "title": "Gudstjeneste Stenvad",
+     "church": "Stenvad Kirke",
+     "p": "Kathrine Gents",
      "tel": ""
     },
     {
      "d": "2027-01-03",
      "t": "09:30",
-     "title": "Gudstjeneste Stenvad",
-     "church": "Stenvad Kirke",
-     "p": "Kathrine Gents",
+     "title": "Gudstjeneste Ålsø",
+     "church": "Ålsø Kirke",
+     "p": "Søren Peter Villadsen",
      "tel": ""
     },
     {
@@ -257,6 +241,14 @@
     {
      "d": "2027-01-17",
      "t": "11:00",
+     "title": "Gudstjeneste Fjellerup",
+     "church": "Fjellerup kirke",
+     "p": "Anders Ellebæk",
+     "tel": ""
+    },
+    {
+     "d": "2027-01-17",
+     "t": "11:00",
      "title": "Gudstjeneste Ålsø",
      "church": "Ålsø Kirke",
      "p": "Maria Behrenthz",
@@ -305,17 +297,17 @@
     {
      "d": "2027-01-31",
      "t": "11:00",
-     "title": "Gudstjeneste Lyngby",
-     "church": "Lyngby Kirke",
-     "p": "Kathrine Gents",
+     "title": "!Gudstjeneste Fjellerup",
+     "church": "Fjellerup kirke",
+     "p": "Anders Ellebæk",
      "tel": ""
     },
     {
      "d": "2027-01-31",
      "t": "11:00",
-     "title": "!Gudstjeneste Fjellerup",
-     "church": "Fjellerup kirke",
-     "p": "Anders Ellebæk",
+     "title": "Gudstjeneste Lyngby",
+     "church": "Lyngby Kirke",
+     "p": "Kathrine Gents",
      "tel": ""
     },
     {
@@ -443,6 +435,14 @@
      "t": "09:30",
      "title": "Gudstjeneste Homå",
      "church": "Homå Kirke",
+     "p": "Kathrine Gents",
+     "tel": ""
+    },
+    {
+     "d": "2027-02-28",
+     "t": "11:00",
+     "title": "Gudstjeneste Trustrup",
+     "church": "Trustrup Kirke",
      "p": "Kathrine Gents",
      "tel": ""
     },
@@ -604,6 +604,22 @@
      "title": "Gudstjeneste Lyngby - Langfredag",
      "church": "Lyngby Kirke",
      "p": "Kathrine Gents",
+     "tel": ""
+    },
+    {
+     "d": "2027-03-26",
+     "t": "11:00",
+     "title": "Gudstjeneste Homå - Langfredag",
+     "church": "Homå Kirke",
+     "p": "Maria Behrenthz",
+     "tel": ""
+    },
+    {
+     "d": "2027-03-28",
+     "t": "09:30",
+     "title": "Gudstjeneste Ørum - Påskedag",
+     "church": "Ørum Kirke",
+     "p": "Maria Behrenthz",
      "tel": ""
     }
    ]
