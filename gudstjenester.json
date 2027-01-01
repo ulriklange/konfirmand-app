@@ -1,5 +1,5 @@
 {
- "opdateret": "2026-12-31",
+ "opdateret": "2027-01-01",
  "omraader": {
   "midtdjurs": {
    "navn": "Midtdjurs",
@@ -142,14 +142,6 @@
   "norddjurs": {
    "navn": "Norddjurs Midt",
    "gudstjenester": [
-    {
-     "d": "2026-12-31",
-     "t": "13:00",
-     "title": "Nytårsgudstjeneste Lyngby",
-     "church": "Lyngby Kirke",
-     "p": "Kathrine Gents",
-     "tel": ""
-    },
     {
      "d": "2027-01-01",
      "t": "19:00",
@@ -297,17 +289,17 @@
     {
      "d": "2027-01-31",
      "t": "11:00",
-     "title": "!Gudstjeneste Fjellerup",
-     "church": "Fjellerup kirke",
-     "p": "Anders Ellebæk",
+     "title": "Gudstjeneste Lyngby",
+     "church": "Lyngby Kirke",
+     "p": "Kathrine Gents",
      "tel": ""
     },
     {
      "d": "2027-01-31",
      "t": "11:00",
-     "title": "Gudstjeneste Lyngby",
-     "church": "Lyngby Kirke",
-     "p": "Kathrine Gents",
+     "title": "!Gudstjeneste Fjellerup",
+     "church": "Fjellerup kirke",
+     "p": "Anders Ellebæk",
      "tel": ""
     },
     {
@@ -428,14 +420,6 @@
      "title": "Gudstjeneste Ørum",
      "church": "Ørum Kirke",
      "p": "Vibeke Sommer",
-     "tel": ""
-    },
-    {
-     "d": "2027-02-28",
-     "t": "09:30",
-     "title": "Gudstjeneste Homå",
-     "church": "Homå Kirke",
-     "p": "Kathrine Gents",
      "tel": ""
     },
     {
@@ -619,6 +603,14 @@
      "t": "09:30",
      "title": "Gudstjeneste Ørum - Påskedag",
      "church": "Ørum Kirke",
+     "p": "Maria Behrenthz",
+     "tel": ""
+    },
+    {
+     "d": "2027-03-28",
+     "t": "11:00",
+     "title": "Gudstjeneste Ålsø - Påskedag",
+     "church": "Ålsø Kirke",
      "p": "Maria Behrenthz",
      "tel": ""
     }
